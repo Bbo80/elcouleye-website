@@ -6,7 +6,7 @@
 <title>El Couleye · Durbuy</title>
 <meta name="description" content="Nieuwgebouwde vakantiewoning voor 14 personen in Heyd (Durbuy): 8 slaapkamers, sauna, houtgestookte hot tub, omheinde tuin van 20 are. Bekijk de beschikbaarheid en vraag meteen een boeking aan.">
 <meta property="og:title" content="Vakantiewoning El Couleye – Heyd (Durbuy)">
-<meta property="og:image" content="https://www.elcouleye.be/gallery_gen/a6011b8dfe8ea021c99e54843b2a64c0.jpg">
+<meta property="og:image" content="https://www.elcouleye.be/gallery_gen/9094653d403ebc2ae0c589b63495b164.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
@@ -70,16 +70,37 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .ico{width:44px;height:44px;border-radius:12px;background:var(--moss);display:grid;place-items:center;margin-bottom:14px;color:var(--fir2)}
 :root[data-theme=dark] .ico{color:#8fc3a7}
 .moss{background:var(--moss)}
-.floor{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
-.floor b{font:28px "Young Serif",serif;display:block}.floor span{color:var(--muted);font-size:14px}
+.floor{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.floor b{font:26px "Young Serif",Georgia,serif;display:block}.floor span{color:var(--muted);font-size:14px}
 @media(max-width:600px){.floor{grid-template-columns:minmax(0,1fr);gap:4px}}
 /* gallery */
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.gal figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--fir),var(--fir2));position:relative}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:#000a;color:#fff;padding:4px 10px;border-radius:8px;font-size:14px}
-.gal .nf{position:absolute;inset:0;display:grid;place-items:center;color:#d6e4da;font-size:14px;padding:20px;text-align:center}
-.galnav{display:flex;gap:10px;margin-top:14px}
+.scene{position:relative}.hphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cimg{display:block;width:calc(100% + 48px);margin:-24px -24px 18px;aspect-ratio:3/2;object-fit:cover;border-radius:16px 16px 0 0;background:var(--moss)}
+.card:has(.cimg){overflow:hidden}
+.floor .thumbs{grid-column:2;margin-top:-6px}
+@media(max-width:600px){.floor .thumbs{grid-column:1}}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tb{flex:0 0 120px;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--line)}
+.tb img,.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.tb:hover img,.gi:hover img{transform:scale(1.05)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chips .tab{flex:none}}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+@media(max-width:600px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
+.gi{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,var(--fir),var(--fir2))}
+.gi:first-child{grid-column:span 2;grid-row:span 2}
+.gi span{position:absolute;inset:0;display:grid;place-items:center;color:#d6e4da;font-size:13px;padding:8px;text-align:center}
+.gi img{position:relative}
+.more{margin-top:16px}
+.lb{position:fixed;inset:0;z-index:50;background:#0b110ef2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb[hidden]{display:none!important}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px}
+.lbimg{display:grid;place-items:center;padding:0 60px;min-height:0}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb .round{background:#ffffff1a;color:#fff;border-color:#ffffff33}
+.lbnav{position:absolute;top:50%;translate:0 -50%}.lbnav.p{left:10px}.lbnav.n{right:10px}
+.lbcap{text-align:center;padding:12px;color:#cfdcd3}
+@media(max-width:600px){.lbimg{padding:0 6px}.lbnav{top:auto;bottom:8px;translate:none}}
+.dark.photo{background:linear-gradient(90deg,#14281ef2 0%,#14281ed9 55%,#14281e99),var(--ph) center/cover #14281e}
 .round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -148,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <ul class="facts"><li>14 personen</li><li>8 slaapkamers</li><li>Sauna &amp; hot tub</li><li>Tuin van 20 are</li><li>Laadpaal 7,4 kW</li></ul>
   <div class="cta"><a class="btn" href="#boeken">Bekijk vrije data</a><a class="btn ghost" href="#prijzen">Prijzen</a></div>
  </div>
- <div class="scene" role="img" aria-label="Illustratie: de woning tussen de sparren in de avondschemering, met verlichte ramen en een dampende hot tub">
+ <div class="scene">
  <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice">
   <defs>
    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22404f"/><stop offset=".6" stop-color="#7d6a6a"/><stop offset="1" stop-color="#e9a067"/></linearGradient>
@@ -179,18 +200,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <path class="steam" d="M462 312c-6-8 6-12 0-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path class="steam b" d="M494 312c-6-8 6-12 0-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
   <g fill="#1a3024"><use href="#fir" x="95" y="250" width="40" height="95"/><use href="#fir" x="550" y="270" width="40" height="90"/></g>
- </svg></div>
+ </svg><img class="hphoto" src="https://www.elcouleye.be/gallery_gen/9094653d403ebc2ae0c589b63495b164.jpg" alt="Vakantiewoning El Couleye: natuurstenen gevel met carport" fetchpriority="high" onerror="this.remove()"></div>
 </div></section>
 
 <section class="band" id="woning"><div class="wrap">
  <h2>Plaats voor de hele familie</h2>
  <p class="lead">Een groot huis voor gezinnen, vrienden en families. Binnen is het in elk seizoen comfortabel, en buiten wacht het bos.</p>
  <div class="grid3" style="margin-top:28px">
-  <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20v-6h12v6M8 10c0-2 2-2 2-4M12 10c0-2 2-2 2-4M16 10c0-2 2-2 2-4"/></svg></div>
+  <article class="card"><img class="cimg" loading="lazy" src="https://www.elcouleye.be/gallery_gen/fc1868cd43425eaab61928499a2e03fb_1276x960.jpg" alt="Ontspanningsruimte met pooltafel en ligstoelen" onerror="this.remove()">
    <h3>Wellness</h3><ul><li>Finse sauna voor 4 personen</li><li>Houtgestookte hot tub voor 4–6 personen</li><li>Bubbelbad</li><li>Gebruik van sauna en hot tub zit in de prijs</li></ul></article>
-  <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></div>
+  <article class="card"><img class="cimg" loading="lazy" src="https://www.elcouleye.be/gallery_gen/2ebddedaea9fd04167fda86666162453_1276x980.jpg" alt="Omheinde tuin met grasveld" onerror="this.remove()">
    <h3>Voor kinderen</h3><ul><li>Groot trampoline, schommel, glijbaan</li><li>Speelhuisje en zandbak</li><li>Speelhoek in de ontspanningsruimte</li><li>2 kinderstoelen, babybed en verzorgingstafel</li></ul></article>
-  <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3Z"/><path d="M9 20v-6h6v6"/></svg></div>
+  <article class="card"><img class="cimg" loading="lazy" src="https://www.elcouleye.be/gallery_gen/56a6c19c0e3cf8b6bd3376dfc005e2f5_1276x960.jpg" alt="Leefruimte met zithoek en eettafel" onerror="this.remove()">
    <h3>Comfort</h3><ul><li>Vloerverwarming en houtkachel</li><li>Open keuken met kookeiland en grote BBQ</li><li>Wifi in het hele huis, 2 smart-tv's met streaming</li><li>Parking voor 8 wagens, carport voor 2 en een laadpaal</li></ul></article>
  </div>
 </div></section>
@@ -198,17 +219,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="band moss" id="indeling"><div class="wrap">
  <h2>Indeling over drie verdiepingen</h2>
  <p class="lead">8 slaapkamers, 8 douches en 5 aparte toiletten. Iedereen heeft dus zijn eigen plek.</p>
- <div class="floor"><div><b>Verdieping</b><span>120 m²</span></div><p>Zes slaapkamers: vijf met een tweepersoonsbed en één met een stapelbed en een uitschuifbed. Twee badkamers en twee aparte toiletten.</p></div>
- <div class="floor"><div><b>Gelijkvloers</b><span>120 m²</span></div><p>Leefruimte met houtkachel en bar, open keuken met kookeiland, een berging die ook als inkomhal dient, een lounge met tv en twee toiletten. Het terras aan de voorkant (60 m²) is deels overdekt.</p></div>
- <div class="floor"><div><b>Onderverdieping</b><span>110 m²</span></div><p>Twee tweepersoonskamers, elk met een eigen douche en lavabo. Een ontspanningsruimte met bar, pooltafel, ligstoelen, een kinderspeelhoek en een lounge met tv. Verder een Finse sauna, een toilet en toegang tot het achterterras (60 m²) met de houtgestookte hot tub.</p></div>
- <div class="floor"><div><b>Tuin</b><span>± 20 are</span></div><p>Volledig omheind met grasveld, speeltoestellen, badminton en tennis. Ideaal voor kinderen.</p></div>
+ <div class="floor"><div><b>Verdieping</b><span>120 m²</span></div><p>Zes slaapkamers: vijf met een tweepersoonsbed en één met een stapelbed en een uitschuifbed. Twee badkamers en twee aparte toiletten.</p><div class="thumbs"><button type="button" class="tb" data-ph="5b3ab9ec765f4985b5a8868cbccd1cd2.jpg" aria-label="Foto vergroten: Slaapkamer met houten wand"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/5b3ab9ec765f4985b5a8868cbccd1cd2.jpg" alt="Slaapkamer met houten wand" onerror="this.remove()"></button><button type="button" class="tb" data-ph="ab73c3e22007fc981e631581fd021a05_800x800.jpg" aria-label="Foto vergroten: Slaapkamer"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/ab73c3e22007fc981e631581fd021a05_800x800.jpg" alt="Slaapkamer" onerror="this.remove()"></button><button type="button" class="tb" data-ph="6afbeaa598cc868b5d4982bb97578eaf_800x800.jpg" aria-label="Foto vergroten: Slaapkamer"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/6afbeaa598cc868b5d4982bb97578eaf_800x800.jpg" alt="Slaapkamer" onerror="this.remove()"></button><button type="button" class="tb" data-ph="be3019f9cd349be386781a58240dc152_800x800.jpg" aria-label="Foto vergroten: Kamer met stapelbed"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/be3019f9cd349be386781a58240dc152_800x800.jpg" alt="Kamer met stapelbed" onerror="this.remove()"></button><button type="button" class="tb" data-ph="adfbf7e7044af5c202710db6389a3081_800x800.jpg" aria-label="Foto vergroten: Bubbelbad"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/adfbf7e7044af5c202710db6389a3081_800x800.jpg" alt="Bubbelbad" onerror="this.remove()"></button><button type="button" class="tb" data-ph="22105b448f6e94cab2490b06cacf74b8_800x800.jpg" aria-label="Foto vergroten: Slaapkamer"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/22105b448f6e94cab2490b06cacf74b8_800x800.jpg" alt="Slaapkamer" onerror="this.remove()"></button></div></div>
+ <div class="floor"><div><b>Gelijkvloers</b><span>120 m²</span></div><p>Leefruimte met houtkachel en bar, open keuken met kookeiland, een berging die ook als inkomhal dient, een lounge met tv en twee toiletten. Het terras aan de voorkant (60 m²) is deels overdekt.</p><div class="thumbs"><button type="button" class="tb" data-ph="0077fe9fd23c85cf9d6ec23d7532c379_800x800.jpg" aria-label="Foto vergroten: Keuken met kookeiland"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/0077fe9fd23c85cf9d6ec23d7532c379_800x800.jpg" alt="Keuken met kookeiland" onerror="this.remove()"></button><button type="button" class="tb" data-ph="4788ef4a046b69a4ebc1ce6ed73d2e85_800x800.jpg" aria-label="Foto vergroten: Leefruimte"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/4788ef4a046b69a4ebc1ce6ed73d2e85_800x800.jpg" alt="Leefruimte" onerror="this.remove()"></button><button type="button" class="tb" data-ph="7cabcacf8307779b2f0bda3bdb5a7191_800x800.jpg" aria-label="Foto vergroten: Eettafel"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/7cabcacf8307779b2f0bda3bdb5a7191_800x800.jpg" alt="Eettafel" onerror="this.remove()"></button><button type="button" class="tb" data-ph="b0a7bd99486fab5772a70d4f94324e31_800x800.jpg" aria-label="Foto vergroten: Zithoek"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/b0a7bd99486fab5772a70d4f94324e31_800x800.jpg" alt="Zithoek" onerror="this.remove()"></button><button type="button" class="tb" data-ph="9a92afde3f3eca634961f52798f93efe_800x800.jpg" aria-label="Foto vergroten: Lounge"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/9a92afde3f3eca634961f52798f93efe_800x800.jpg" alt="Lounge" onerror="this.remove()"></button></div></div>
+ <div class="floor"><div><b>Onderverdieping</b><span>110 m²</span></div><p>Twee tweepersoonskamers, elk met een eigen douche en lavabo. Een ontspanningsruimte met bar, pooltafel, ligstoelen, een kinderspeelhoek en een lounge met tv. Verder een Finse sauna, een toilet en toegang tot het achterterras (60 m²) met de houtgestookte hot tub.</p><div class="thumbs"><button type="button" class="tb" data-ph="e5a6f9b5a41f7c488866409b547898e0_1276x960.jpg" aria-label="Foto vergroten: Slaapkamer met eigen douche"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/e5a6f9b5a41f7c488866409b547898e0_1276x960.jpg" alt="Slaapkamer met eigen douche" onerror="this.remove()"></button><button type="button" class="tb" data-ph="e22ac06c25b82d3581761466aaf55ef5_800x800.jpg" aria-label="Foto vergroten: Ontspanningsruimte met ligstoelen"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/e22ac06c25b82d3581761466aaf55ef5_800x800.jpg" alt="Ontspanningsruimte met ligstoelen" onerror="this.remove()"></button><button type="button" class="tb" data-ph="cc14dff4b9e39948d58c3634b203ba0e_800x800.jpg" aria-label="Foto vergroten: Pooltafel"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/cc14dff4b9e39948d58c3634b203ba0e_800x800.jpg" alt="Pooltafel" onerror="this.remove()"></button><button type="button" class="tb" data-ph="d65166c5cdfc5a4f036161d1de7461d2_800x800.jpg" aria-label="Foto vergroten: Finse sauna"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/d65166c5cdfc5a4f036161d1de7461d2_800x800.jpg" alt="Finse sauna" onerror="this.remove()"></button><button type="button" class="tb" data-ph="23f285079df43ab148930fdae7cf34e3_800x800.jpg" aria-label="Foto vergroten: Houtgestookte hot tub"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/23f285079df43ab148930fdae7cf34e3_800x800.jpg" alt="Houtgestookte hot tub" onerror="this.remove()"></button><button type="button" class="tb" data-ph="88307e23a18b2996eea5b3639e63fa88_800x800.jpg" aria-label="Foto vergroten: Kinderspeelhoek"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/88307e23a18b2996eea5b3639e63fa88_800x800.jpg" alt="Kinderspeelhoek" onerror="this.remove()"></button></div></div>
+ <div class="floor"><div><b>Tuin</b><span>± 20 are</span></div><p>Volledig omheind met grasveld, speeltoestellen, badminton en tennis. Ideaal voor kinderen.</p><div class="thumbs"><button type="button" class="tb" data-ph="626d4a42e866fac5d158ce8d59f30e85.jpg" aria-label="Foto vergroten: Woning en tuin"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/626d4a42e866fac5d158ce8d59f30e85.jpg" alt="Woning en tuin" onerror="this.remove()"></button><button type="button" class="tb" data-ph="c14095bee56e962a09dce458d822c61a_800x800.jpg" aria-label="Foto vergroten: Terras met ligstoelen"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/c14095bee56e962a09dce458d822c61a_800x800.jpg" alt="Terras met ligstoelen" onerror="this.remove()"></button><button type="button" class="tb" data-ph="11ad25a2a4c75201b1c5b88fe45b2f70_800x800.jpg" aria-label="Foto vergroten: Tuin"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/11ad25a2a4c75201b1c5b88fe45b2f70_800x800.jpg" alt="Tuin" onerror="this.remove()"></button><button type="button" class="tb" data-ph="bc1da6bc481f2dc74eb87764f3fe9dd4_800x800.jpg" aria-label="Foto vergroten: Tuin vooraan"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/bc1da6bc481f2dc74eb87764f3fe9dd4_800x800.jpg" alt="Tuin vooraan" onerror="this.remove()"></button><button type="button" class="tb" data-ph="9a9096c4e1b1d0a932626ae25aef08d5_800x800.jpg" aria-label="Foto vergroten: Terras vooraan"><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/9a9096c4e1b1d0a932626ae25aef08d5_800x800.jpg" alt="Terras vooraan" onerror="this.remove()"></button></div></div>
 </div></section>
 
 <section class="band" id="fotos"><div class="wrap">
  <h2>Foto's</h2>
- <div class="gal" id="gal" tabindex="0" aria-label="Fotogalerij"></div>
- <div class="galnav"><button class="round" id="gprev" aria-label="Vorige foto">←</button><button class="round" id="gnext" aria-label="Volgende foto">→</button></div>
+ <p class="lead">77 foto's van binnen en buiten, in de zomer en in de sneeuw. Klik op een foto om ze groot te bekijken.</p>
+ <div class="chips" role="group" aria-label="Filter foto's" id="chips"></div>
+ <div class="ggrid" id="ggrid"></div>
+ <button class="btn ghost more" id="more" type="button">Toon alle foto's</button>
 </div></section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Fotoviewer">
+ <div class="lbtop"><span id="lbcount"></span><button class="round" id="lbx" aria-label="Sluiten">✕</button></div>
+ <div class="lbimg" id="lbimg"><img id="lbpic" alt=""></div>
+ <button class="round lbnav p" id="lbp" aria-label="Vorige foto">←</button><button class="round lbnav n" id="lbn" aria-label="Volgende foto">→</button>
+ <p class="lbcap" id="lbcap"></p>
+</div>
+
 
 <section class="band moss" id="boeken"><div class="wrap">
  <h2>Beschikbaarheid en boeking</h2>
@@ -289,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="cta"><a class="btn ghost" href="https://www.google.com/search?q=El+Couleye+Heyd+Durbuy" target="_blank" rel="noopener">Google-reviews</a><a class="btn ghost" href="https://www.facebook.com/elcouleye/reviews" target="_blank" rel="noopener">Facebook</a></div></div>
 </div></section>
 
-<section class="band dark" id="contact"><div class="wrap cols">
+<section class="band dark photo" id="contact" style="--ph:url('https://www.elcouleye.be/gallery_gen/6700b902a6d6b38bcc82edc8de5f2e49.jpg')"><div class="wrap cols">
  <div><h2>Contact</h2><p class="lead">Vragen over de woning of een verblijf op maat? Bel of mail ons gerust.</p>
   <p><b>Telefoon:</b> <a href="tel:+32474829496">+32 474 82 94 96</a><br><b>E-mail:</b> <a href="mailto:info@elcouleye.be">info@elcouleye.be</a><br><b>Adres:</b> El Couleye 25, 6941 Heyd (Durbuy)</p>
   <div class="cta"><a class="btn" href="#boeken">Beschikbaarheid bekijken</a><a class="btn ghost" href="https://maps.google.com/?q=El+Couleye+25,+6941+Durbuy" target="_blank" rel="noopener">Route in Google Maps</a></div></div>
@@ -340,12 +370,9 @@ const PERIODS=[
  ['kerst','2026-12-19','2027-01-02'],['kerst','2027-12-18','2028-01-08'],
  ['herfst','2027-10-16','2027-11-06'],['pasen','2027-03-27','2027-04-10'],['pasen','2027-04-24','2027-05-01'],
  ['krokus','2027-02-06','2027-02-27']];
-const GALLERY=[
- ['a6011b8dfe8ea021c99e54843b2a64c0.jpg','Vakantiewoning El Couleye'],
- ['56a6c19c0e3cf8b6bd3376dfc005e2f5_1276x960.jpg','Woning en tuin'],
- ['e5a6f9b5a41f7c488866409b547898e0_1276x960.jpg','Interieur'],
- ['fc1868cd43425eaab61928499a2e03fb_1276x960.jpg','Slaapkamer'],
- ['2ebddedaea9fd04167fda86666162453_1276x980.jpg','Wellness']];
+const PHOTOS=[["97f8899ba57027cb8c9b58d8b4b1bd64_800x800.jpg", "buiten", "Voorkant vanaf de straat"], ["9a9096c4e1b1d0a932626ae25aef08d5_800x800.jpg", "buiten", "Terras vooraan"], ["2f7a8bc0fad734f8142a92ca4e5d0cbe_800x800.jpg", "buiten", "Terras achteraan"], ["27152c15d2f688ffbcaadc89bef378f9_800x800.jpg", "buiten", "Parking vooraan"], ["191b5c2f8c3bc8e9e68463e44d76370a_800x800.jpg", "buiten", "Carport"], ["bc1da6bc481f2dc74eb87764f3fe9dd4_800x800.jpg", "buiten", "Tuin vooraan"], ["8cca60d471509c3e76293523a12e1bae_800x800.jpg", "buiten", "Naambord El Couleye"], ["34344bd7b8ee986b5d2e00eee98e712c_800x800.jpg", "avond", "Ingang bij avond"], ["7cda795ecd13afd968556e07cd290cfe_800x800.jpg", "avond", "Overdekt terras bij avond"], ["3b185be24bfda827414ff33c8d6027ba_800x800.jpg", "avond", "Gevel bij avond"], ["f5e453cca8e0af1b37e3784e9b778852_800x800.jpeg", "buiten", "Naamsteen bij de ingang"], ["f1fd84cbc7cefa7166a63950a7b034d4_800x800.jpg", "buiten", "Achterzijde met terras"], ["b70646c384de9c775a0fef1c18cc5103_800x800.jpg", "buiten", "Terras achteraan"], ["0077fe9fd23c85cf9d6ec23d7532c379_800x800.jpg", "leef", "Keuken met kookeiland"], ["739d6b17d40cfdc18282c90ee5071c94_800x800.jpg", "leef", "Keuken"], ["4788ef4a046b69a4ebc1ce6ed73d2e85_800x800.jpg", "leef", "Leefruimte"], ["ae6c67be13213314984d074b24f45aa2_800x800.jpg", "leef", "Keuken"], ["23dc1bb5fb1a36569d074486310eebf5_800x800.jpg", "leef", "Keuken"], ["a6eee54115dd059fc8ed82d5de60892a_800x800.jpg", "leef", "Keuken met bar"], ["7cabcacf8307779b2f0bda3bdb5a7191_800x800.jpg", "leef", "Eettafel"], ["37fe5f58b6b16af6b96c119066b6e642_800x800.jpg", "leef", "Kookeiland"], ["a41922a665d783ab9c2fc3fad2c4fbd9_800x800.jpg", "leef", "Bar"], ["9a92afde3f3eca634961f52798f93efe_800x800.jpg", "leef", "Lounge"], ["c52e95239fbe02cba0e883e1d484e9f2_800x800.jpg", "leef", "Bar"], ["663cb97439a518a5d0047a2111fa1f51_800x800.jpg", "leef", "Eettafel"], ["b0a7bd99486fab5772a70d4f94324e31_800x800.jpg", "leef", "Zithoek"], ["49528b3c42ef34351d37315b4496b01e_800x800.jpg", "leef", "Eetruimte en keuken"], ["98c942861745f6b644c84d0e23623fdf_800x800.jpg", "leef", "Leefruimte"], ["c248d6c58e87dd1b225d630ed02930dd_800x800.jpg", "leef", "Leefruimte"], ["c53bec596eb15f74ac145db975d1d01f_800x800.jpg", "leef", "Zithoek met tv"], ["2e4448ec7210ae659775651db1b27ce9_800x800.jpg", "leef", "Eettafel"], ["97f7ff7c5932ad536222bb9f31bad8ee_800x800.jpg", "leef", "Lange eettafel"], ["9c5382d24f2c3b2999563bcc33b8cdfe_800x800.jpg", "leef", "Leefruimte"], ["5a92c20e824f7f7eb81ad9d6f3b0e5b0_800x800.jpg", "leef", "Leefruimte"], ["97fbe8394916aa3cd413c64a3bfa47c7_800x800.jpg", "leef", "Bar"], ["22105b448f6e94cab2490b06cacf74b8_800x800.jpg", "slaap", "Slaapkamer"], ["ab73c3e22007fc981e631581fd021a05_800x800.jpg", "slaap", "Slaapkamer"], ["e09ca89741a223d9de1cae89ea387d5f_800x800.jpg", "slaap", "Douche"], ["6afbeaa598cc868b5d4982bb97578eaf_800x800.jpg", "slaap", "Slaapkamer"], ["3b3be86ff4f3de8559f434921db270dd_800x800.jpg", "slaap", "Badkamer"], ["726b809d30dcec0ff3f758b7dca1b9cc_800x800.jpg", "slaap", "Badkamer"], ["adfbf7e7044af5c202710db6389a3081_800x800.jpg", "slaap", "Bubbelbad"], ["89bca33c6b9428e55f93612a68c3b0fa_800x800.jpg", "slaap", "Slaapkamer"], ["c740b765e1cda27bef3d7a4bca93bbd8_800x800.jpg", "slaap", "Slaapkamer met douche"], ["abdaf844a5449bdc404f72fd5131e13d_800x800.jpg", "slaap", "Slaapkamer"], ["b9812664bc4df3ec6f748f2799a8bb21_800x800.jpg", "slaap", "Toilet"], ["be3019f9cd349be386781a58240dc152_800x800.jpg", "slaap", "Kamer met stapelbed"], ["7ed6125a70485b902050b97c429301d7_800x800.jpg", "slaap", "Badkamer"], ["e22ac06c25b82d3581761466aaf55ef5_800x800.jpg", "wellness", "Ontspanningsruimte met ligstoelen"], ["cc14dff4b9e39948d58c3634b203ba0e_800x800.jpg", "wellness", "Pooltafel"], ["307ed6f398b9537a6f0a88b79a929588_800x800.jpg", "wellness", "Pooltafel"], ["7d39a2c5f680b2daba00edacd67a9069_800x800.jpg", "wellness", "Ontspanningsruimte"], ["fec75bb2025aa0799b0c8ed4646c764b_800x800.jpg", "wellness", "Lounge benedenverdieping"], ["d65166c5cdfc5a4f036161d1de7461d2_800x800.jpg", "wellness", "Finse sauna"], ["d9653046b17af0e7eddedc2417a7ba6a_800x800.jpg", "wellness", "Finse sauna"], ["c7ac2fe8f7c164948203451f9b3df5f6_800x800.jpg", "wellness", "Finse sauna"], ["88307e23a18b2996eea5b3639e63fa88_800x800.jpg", "wellness", "Kinderspeelhoek"], ["23f285079df43ab148930fdae7cf34e3_800x800.jpg", "wellness", "Houtgestookte hot tub"], ["381bed4b7bf458c09e14e3f27edad41e_800x800.jpg", "wellness", "Wasruimte"], ["c14095bee56e962a09dce458d822c61a_800x800.jpg", "buiten", "Terras met ligstoelen"], ["1847fe72ce6455309ff5da98a0f924f3_800x800.jpg", "buiten", "Terras"], ["6db3e3dd3fcf25a16a9ce7bf9054a738_800x800.jpg", "buiten", "Overdekt terras"], ["00d154c80a03dde2e08c6fc65e901303_800x800.jpg", "buiten", "Overdekt terras"], ["11ad25a2a4c75201b1c5b88fe45b2f70_800x800.jpg", "buiten", "Tuin"], ["de7579499b72816a08fdde953ee4fa8e_800x800.jpg", "buiten", "Woning met carport"], ["0f87b2013cfb5161549b9288fa2e5d23_800x800.jpg", "avond", "Gevel bij avond"], ["143f71cb5c69e5a054e3c654a7e9c7a4_800x800.jpg", "buiten", "Woning"], ["2d65485fa8c8167129370ee47331e06a_800x800.jpg", "buiten", "Woning"], ["a31d9dee35c6394bc23a993a7feee09c_800x800.jpg", "buiten", "Woning met carport"], ["4f55990a30b87ff3646022e875b383f4_800x800.jpg", "winter", "Hot tub in de sneeuw"], ["1f625f67d4c0d724956ed5eac40cff9e_800x800.jpg", "winter", "El Couleye in de winter"], ["a711b6f9ac17b9856348fa879c173d2d_800x800.jpg", "winter", "El Couleye in de winter"], ["5d50c7ceba267f9e602bedf5e4345775_800x800.jpg", "winter", "El Couleye in de winter"], ["bf12ad4a5da03426d68602ab858391fc_800x800.jpg", "winter", "El Couleye in de winter"], ["bc4c68ad7e91ef945d1d84af59f2afb3_800x800.jpg", "winter", "El Couleye in de winter"], ["8689707fd019401b3dabb1c00f75529d_800x800.jpg", "winter", "El Couleye in de winter"], ["50cde705580d07c2e047ba8c112e0aaa_800x800.jpg", "winter", "El Couleye in de winter"]];
+const CATS=[['alle','Alle'],['buiten','Buiten'],['leef','Leefruimte & keuken'],['slaap','Slaapkamers & badkamers'],['wellness','Wellness & ontspanning'],['avond','Bij avond'],['winter','In de winter']];
+const IMG=f=>'https://www.elcouleye.be/gallery_gen/'+f;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -358,10 +385,29 @@ const fmt=d=>d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'l
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 
 /* gallery */
-$('#gal').innerHTML=GALLERY.map(([f,c])=>`<figure><div class="nf">${esc(c)}</div><img loading="lazy" src="https://www.elcouleye.be/gallery_gen/${f}" alt="${esc(c)}" onerror="this.remove()"><figcaption>${esc(c)}</figcaption></figure>`).join('');
-const gs=dir=>{const g=$('#gal');g.scrollBy({left:dir*g.clientWidth*.8,behavior:'smooth'})};
-$('#gprev').onclick=()=>gs(-1);$('#gnext').onclick=()=>gs(1);
-$('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')gs(1);if(e.key==='ArrowLeft')gs(-1)});
+let cat='alle',showAll=false,lbList=[],lbI=0,lastFocus=null;
+const tile=(f,c,i)=>`<button type="button" class="gi" data-i="${i}" aria-label="Foto vergroten: ${esc(c)}"><span>${esc(c)}</span><img loading="lazy" src="${IMG(f)}" alt="${esc(c)}" onerror="this.remove()"></button>`;
+const catList=()=>PHOTOS.filter(p=>cat==='alle'||p[1]===cat);
+function gallery(){const list=catList(),lim=showAll||cat!=='alle'?list.length:15;
+ $('#chips').innerHTML=CATS.map(([k,l])=>{const n=k==='alle'?PHOTOS.length:PHOTOS.filter(p=>p[1]===k).length;return `<button type="button" class="tab" data-c="${k}" aria-pressed="${k===cat}">${l}<small>${n}</small></button>`}).join('');
+ $('#ggrid').innerHTML=list.slice(0,lim).map((p,i)=>tile(p[0],p[2],i)).join('');
+ $('#more').hidden=lim>=list.length}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;gallery()});
+$('#more').onclick=()=>{showAll=true;gallery()};
+function lbShow(){const[f,c]=lbList[lbI];$('#lbpic').src=IMG(f);$('#lbpic').alt=c;$('#lbcap').textContent=c;$('#lbcount').textContent=(lbI+1)+' / '+lbList.length;
+ const nx=new Image();nx.src=IMG(lbList[(lbI+1)%lbList.length][0])}
+function lbOpen(list,i){lbList=list;lbI=i;lastFocus=document.activeElement;$('#lb').hidden=false;document.body.style.overflow='hidden';lbShow();$('#lbx').focus()}
+function lbClose(){$('#lb').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
+$('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;lbOpen(catList().map(p=>[p[0],p[2]]),+b.dataset.i)});
+document.querySelectorAll('.thumbs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const bs=[...t.querySelectorAll('.tb')];lbOpen(bs.map(x=>[x.dataset.ph,x.getAttribute('aria-label').replace('Foto vergroten: ','')]),bs.indexOf(b))}));
+document.querySelectorAll('.cimg').forEach(im=>{im.style.cursor='zoom-in';im.addEventListener('click',()=>lbOpen([[im.getAttribute('src').split('/').pop(),im.alt]],0))});
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbGo(-1);$('#lbn').onclick=()=>lbGo(1);
+$('#lbimg').addEventListener('click',e=>{if(e.target.id==='lbimg')lbClose()});
+document.addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)});
+let tx=null;$('#lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbGo(d<0?1:-1);tx=null});
+gallery();
 
 /* price table */
 $('#ptable').innerHTML=LONGWE.map(x=>{const[y,m,d]=x.from.split('-').map(Number),dt=new Date(y,m-1,d);return `<tr><td>Lang weekend: ${esc(x.name)} <small style="color:var(--muted)">(${esc(sfmt(dt))}, ${x.n} nachten)</small></td><td class="n">${eur(x.price)}</td><td class="n">–</td><td class="n">–</td></tr>`}).join('')+Object.values(RATES).filter((r,i)=>!['pinksteren','lang','hemelvaart'].includes(Object.keys(RATES)[i])).map(r=>`<tr><td>${r.l}</td>${['weekend','midweek','week'].map(t=>`<td class="n">${r[t]?eur(r[t]):'–'}</td>`).join('')}</tr>`).join('');
@@ -443,8 +489,8 @@ function renderLW(){const el=$('#lwlist');el.hidden=type!=='lang';if(type!=='lan
 function render(){renderLW();renderCal();renderSum()}
 $('#lwlist').addEventListener('click',e=>{const b=e.target.closest('[data-lw]');if(!b||b.disabled)return;const[y,m,d]=b.dataset.lw.split('-').map(Number);
  sel=new Date(y,m-1,d);offset=Math.max(0,Math.min(CONFIG.MONTHS_AHEAD-2,(y-today.getFullYear())*12+(m-1)-today.getMonth()));render()});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{type=b.dataset.t;sel=null;$('#extra').checked=false;
- document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;sel=null;$('#extra').checked=false;
+ document.querySelectorAll('.tab[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 $('#months').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const[y,m,d]=b.dataset.d.split('-').map(Number);sel=new Date(y,m-1,d);render();
  if(innerWidth<960)$('.sum').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#months').addEventListener('mouseover',e=>{const b=e.target.closest('[data-d]');document.querySelectorAll('.d.hov').forEach(x=>x.classList.remove('hov'));if(!b)return;
