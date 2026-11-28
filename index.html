@@ -84,7 +84,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .tb img,.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .tb:hover img,.gi:hover img{transform:scale(1.05)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chips .tab{flex:none}}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(max-width:900px){.ggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
 .gi{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,var(--fir),var(--fir2))}
 .gi:first-child{grid-column:span 2;grid-row:span 2}
@@ -388,7 +388,7 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 let cat='alle',showAll=false,lbList=[],lbI=0,lastFocus=null;
 const tile=(f,c,i)=>`<button type="button" class="gi" data-i="${i}" aria-label="Foto vergroten: ${esc(c)}"><span>${esc(c)}</span><img loading="lazy" src="${IMG(f)}" alt="${esc(c)}" onerror="this.remove()"></button>`;
 const catList=()=>PHOTOS.filter(p=>cat==='alle'||p[1]===cat);
-function gallery(){const list=catList(),lim=showAll||cat!=='alle'?list.length:15;
+function gallery(){const list=catList(),cols=getComputedStyle($('#ggrid')).gridTemplateColumns.split(' ').length,lim=showAll||cat!=='alle'?list.length:cols*(cols>=6?3:cols>=4?4:5)-3;
  $('#chips').innerHTML=CATS.map(([k,l])=>{const n=k==='alle'?PHOTOS.length:PHOTOS.filter(p=>p[1]===k).length;return `<button type="button" class="tab" data-c="${k}" aria-pressed="${k===cat}">${l}<small>${n}</small></button>`}).join('');
  $('#ggrid').innerHTML=list.slice(0,lim).map((p,i)=>tile(p[0],p[2],i)).join('');
  $('#more').hidden=lim>=list.length}
