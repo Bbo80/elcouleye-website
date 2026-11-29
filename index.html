@@ -164,6 +164,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pl li span{display:block;font-size:14px;color:var(--muted)}.pl li a{text-decoration-color:var(--line);text-underline-offset:3px}.pl li a:hover{text-decoration-color:currentColor}
 .pl em{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;background:var(--moss);border-radius:999px;padding:2px 10px;margin-top:2px}
 .also{margin:22px 0 10px;font-weight:600}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0 6px}
+.score{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--moss);color:var(--ink)}
+.score:hover{border-color:var(--fir2)}
+.score b{display:block;font:400 32px/1 "Young Serif",Georgia,serif}.score b small{font:600 14px Figtree,system-ui,sans-serif;color:var(--muted);margin-left:2px}
+.score span{display:block;font-weight:600;font-size:15px;margin-top:8px}.score em{font-style:normal;font-size:13px;color:var(--muted)}
+.stand{font-size:13px;color:var(--muted);margin:0 0 14px}
 footer a{color:inherit}
 details{border-top:1px solid var(--line);padding:14px 0}details summary{cursor:pointer;font-weight:600;min-height:28px}
 details p{margin:.6em 0 0;color:var(--muted)}
@@ -331,8 +337,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <details><summary>Hoe verloopt de betaling?</summary><p>Na uw aanvraag ontvangt u een bevestiging met de betalingsvoorwaarden (voorschot 40% totale huurprijs), huurvoorwaarden en een huurcontract. Uw boeking is pas definitief na ondertekening huurcontract en ontvangst van het voorschot.</p></details>
  </div>
  <div class="card"><h3>Wat zeggen onze gasten?</h3><p>Lees de ervaringen van eerdere gasten, of laat zelf een review achter na uw verblijf.</p>
-  <div class="cta"><a class="btn ghost" href="https://www.google.com/search?q=El+Couleye+Heyd+Durbuy" target="_blank" rel="noopener">Google-reviews</a><a class="btn ghost" href="https://www.facebook.com/elcouleye/reviews" target="_blank" rel="noopener">Facebook</a></div>
-  <p class="also">Ook te vinden op:</p><div class="cta"><a class="btn ghost" href="https://www.booking.com/hotel/be/vakantiewoning-el-couleye.html" target="_blank" rel="noopener">Booking.com</a><a class="btn ghost" href="https://www.natuurhuisje.be/vakantiehuisje/38228" target="_blank" rel="noopener">Natuurhuisje</a><a class="btn ghost" href="https://www.micazu.com/vacation-rentals/belgium/ardennes/durbuy/holiday-rental-el-couleye-29598" target="_blank" rel="noopener">Micazu</a><a class="btn ghost" href="https://www.vakantiewoningen-in-belgie.be/woning/vakantiewoning-el-couleye-mopnxhl6" target="_blank" rel="noopener">Vakantiewoningen in België</a></div></div>
+  <div class="scores">
+   <a class="score" href="https://www.booking.com/hotel/be/vakantiewoning-el-couleye.html" target="_blank" rel="noopener"><b>9,6<small>/10</small></b><span>Booking.com</span><em>20 reviews</em></a>
+   <a class="score" href="https://www.natuurhuisje.be/vakantiehuisje/38228" target="_blank" rel="noopener"><b>9,3<small>/10</small></b><span>Natuurhuisje</span><em>15 reviews</em></a>
+   <a class="score" href="https://www.google.com/search?q=El+Couleye+Heyd+Durbuy" target="_blank" rel="noopener"><b>4,8<small>/5</small></b><span>Google</span><em>32 reviews</em></a>
+  </div>
+  <p class="stand">Stand november 2026</p>
+  <div class="cta"><a class="btn ghost" href="https://www.facebook.com/elcouleye/reviews" target="_blank" rel="noopener">Facebook</a></div>
+  <p class="also">Ook te vinden op:</p><div class="cta"><a class="btn ghost" href="https://www.micazu.com/vacation-rentals/belgium/ardennes/durbuy/holiday-rental-el-couleye-29598" target="_blank" rel="noopener">Micazu</a><a class="btn ghost" href="https://www.vakantiewoningen-in-belgie.be/woning/vakantiewoning-el-couleye-mopnxhl6" target="_blank" rel="noopener">Vakantiewoningen in België</a></div></div>
 </div></section>
 
 <section class="band dark photo" id="contact" style="--ph:url('https://www.elcouleye.be/gallery_gen/6700b902a6d6b38bcc82edc8de5f2e49.jpg')"><div class="wrap cols">
@@ -537,6 +549,7 @@ const TR={"Hoofdmenu":["Menu principal","Main menu","Hauptmenü"],
 "Enkel met voorafgaand schriftelijk akkoord van de eigenaar. De waarborg kan dan hoger zijn.":["Uniquement avec l’accord écrit préalable du propriétaire. La caution peut alors être plus élevée.","Only with the owner’s prior written permission. The deposit may then be higher.","Nur mit vorheriger schriftlicher Zustimmung des Eigentümers. Die Kaution kann dann höher sein."],
 "Hoe verloopt de betaling?":["Comment se passe le paiement ?","How does payment work?","Wie erfolgt die Zahlung?"],
 "Na uw aanvraag ontvangt u een bevestiging met de betalingsvoorwaarden (voorschot 40% totale huurprijs), huurvoorwaarden en een huurcontract. Uw boeking is pas definitief na ondertekening huurcontract en ontvangst van het voorschot.":["Après votre demande, vous recevez une confirmation avec les conditions de paiement (acompte de 40 % du prix total de location), les conditions de location et un contrat de location. Votre réservation n’est définitive qu’après signature du contrat et réception de l’acompte.","After your request you will receive a confirmation with the payment terms (40% deposit of the total rental price), the rental conditions and a rental contract. Your booking is only final once the contract is signed and the deposit has been received.","Nach Ihrer Anfrage erhalten Sie eine Bestätigung mit den Zahlungsbedingungen (Anzahlung 40 % des Gesamtmietpreises), den Mietbedingungen und einem Mietvertrag. Ihre Buchung ist erst nach Unterzeichnung des Mietvertrags und Eingang der Anzahlung verbindlich."],
+"9,6":["9,6","9.6","9,6"],"9,3":["9,3","9.3","9,3"],"4,8":["4,8","4.8","4,8"],"20 reviews":["20 avis","20 reviews","20 Bewertungen"],"15 reviews":["15 avis","15 reviews","15 Bewertungen"],"32 reviews":["32 avis","32 reviews","32 Bewertungen"],"Stand november 2026":["Situation en novembre 2026","As of November 2026","Stand November 2026"],
 "Ook te vinden op:":["Également sur :","Also listed on:","Auch zu finden auf:"],
 "Wat zeggen onze gasten?":["Ce que disent nos hôtes","What our guests say","Was unsere Gäste sagen"],
 "Lees de ervaringen van eerdere gasten, of laat zelf een review achter na uw verblijf.":["Lisez les avis de nos hôtes précédents, ou laissez vous-même un avis après votre séjour.","Read reviews from previous guests, or leave your own after your stay.","Lesen Sie die Erfahrungen früherer Gäste oder hinterlassen Sie nach Ihrem Aufenthalt selbst eine Bewertung."],
