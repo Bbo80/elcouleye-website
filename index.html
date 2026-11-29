@@ -474,7 +474,7 @@ function renderSum(){const q=quote();$('#bform').hidden=!q;
   <dt>Eindschoonmaak</dt><dd>${eur(195)}</dd><dt>Energie &amp; afval</dt><dd>${eur(q.o.util)}</dd>
   <dt>Toeristentaks (${people()} p.)</dt><dd>${eur(q.tax)}</dd>
   <dt class="tot">Totaal</dt><dd class="tot">${q.total==null?'op aanvraag':eur(q.total)}</dd>
-  <dt>Waarborg*</dt><dd>${eur(750)}</dd></dl>${warn}<p style="font-size:13px;color:var(--muted)">* Waarborg wordt terugbetaald binnen 10 dagen. Indicatieve prijs: de definitieve prijs staat in onze bevestiging.</p>
+  <dt>Waarborg*</dt><dd>${eur(750)}</dd></dl>${warn}<p style="font-size:13px;color:var(--muted)">* Waarborg wordt terugbetaald binnen 10 dagen.<br>Indicatieve prijs: wij bevestigen u die nog via mail en bij akkoord maken wij een huurcontract op.</p>
   <button type="button" class="linkbtn" data-reset>← Andere verblijfsduur kiezen</button>`}
 function render(){renderCal();renderSum()}
 $('#months').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-d]');if(!b)return;
