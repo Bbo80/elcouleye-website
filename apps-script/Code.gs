@@ -41,7 +41,7 @@ const FIELDS = [
   ['naam', 'Naam'], ['email', 'E-mail'], ['telefoon', 'Telefoon'], ['type', 'Soort verblijf'],
   ['aankomst', 'Aankomst'], ['vertrek', 'Vertrek'], ['nachten', 'Nachten'],
   ['volwassenen', 'Volwassenen'], ['kinderen', 'Kinderen'], ['periode', 'Periode/tarief'],
-  ['huurprijs', 'Huurprijs'], ['totaal_indicatief', 'Totaal (indicatief)'], ['bericht', 'Bericht']
+  ['huurprijs', 'Huurprijs'], ['totaal_indicatief', 'Totaal (indicatief)'], ['bericht', 'Bericht'], ['taal', 'Taal website']
 ];
 
 function validate_(d) {

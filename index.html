@@ -44,12 +44,18 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .btn.ghost{background:transparent;border-color:currentColor;color:inherit}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 /* nav */
+.lang{position:relative;flex:none}
+#langbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.flag{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px #0003;display:block;flex:none}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px -10px #0005;min-width:170px;z-index:30}
+.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;color:var(--ink);font:500 15px Figtree,system-ui,sans-serif;border-radius:8px;cursor:pointer;text-align:left}
+.langmenu button:hover,.langmenu button[aria-current=true]{background:var(--moss)}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
 .logo{font:22px "Young Serif",serif;text-decoration:none;white-space:nowrap}.logo small{font:500 13px Figtree,system-ui,sans-serif;color:var(--muted);margin-left:6px}
 .links{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.links a{flex:none;text-decoration:none;font-weight:500;padding:8px 0;color:var(--muted)}.links a:hover{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 16px;flex:none}
-@media(max-width:420px){.logo small{display:none}}@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:420px){.logo small{display:none}}@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}@media(max-width:420px){.nav{gap:10px}#langbtn span{display:none}.nav .btn{padding:0 12px;font-size:15px}}
 /* hero */
 .hero{background:var(--fir);color:#f1f5f0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -167,9 +173,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="f-nl" viewBox="0 0 9 6" preserveAspectRatio="xMidYMid slice"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></symbol>
+ <symbol id="f-fr" viewBox="0 0 9 6" preserveAspectRatio="xMidYMid slice"><rect width="9" height="6" fill="#EF4135"/><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="#0055A4"/></symbol>
+ <symbol id="f-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+ <symbol id="f-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+</svg>
 <header><nav class="nav" aria-label="Hoofdmenu">
  <a class="logo" href="#top">El Couleye<small>Heyd · Durbuy</small></a>
  <div class="links"><a href="#woning">De woning</a><a href="#indeling">Indeling</a><a href="#fotos">Foto's</a><a href="#prijzen">Prijzen</a><a href="#omgeving">Omgeving</a><a href="#contact">Contact</a></div>
+ <div class="lang"><button type="button" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Taal"><svg class="flag"><use href="#f-nl"/></svg><span>NL</span></button><div class="langmenu" id="langmenu" hidden></div></div>
  <a class="btn" href="#boeken">Beschikbaarheid</a>
 </nav></header>
 
@@ -374,18 +387,312 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const eur=n=>'€ '+n.toLocaleString('nl-BE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-const sfmt=d=>d.toLocaleDateString('nl-BE',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-const fmt=d=>d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const eur=n=>'€ '+n.toLocaleString(LOC[lang],{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const sfmt=d=>d.toLocaleDateString(LOC[lang],{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fmtNL=d=>d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmt=d=>d.toLocaleDateString(LOC[lang],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+/* ---------- vertalingen (Nederlands = brontaal) ---------- */
+const TR={"Hoofdmenu":["Menu principal","Main menu","Hauptmenü"],
+"De woning":["La maison","The house","Das Haus"],
+"Indeling":["Aménagement","Layout","Aufteilung"],
+"Foto's":["Photos","Photos","Fotos"],
+"Prijzen":["Prix","Prices","Preise"],
+"Omgeving":["Environs","Area","Umgebung"],
+"Contact":["Contact","Contact","Kontakt"],
+"Beschikbaarheid":["Disponibilités","Availability","Verfügbarkeit"],
+"Vakantiewoning voor 14 personen in de Ardennen":["Gîte pour 14 personnes dans les Ardennes","Holiday home for 14 people in the Ardennes","Ferienhaus für 14 Personen in den Ardennen"],
+"Een nieuwgebouwde gîte van 350 m² in een rustige straat bij het bos in Heyd (Durbuy). Mogelijkheid tot opgemaakte bedden bij aankomst. Persoonlijke ontvangst door de eigenaar.":["Un gîte récent de 350 m² dans une rue calme en bordure de forêt à Heyd (Durbuy). Possibilité de lits faits à l’arrivée. Accueil personnel par le propriétaire.","A newly built 350 m² holiday home on a quiet street by the forest in Heyd (Durbuy). Beds made up on arrival on request. Personal welcome by the owner.","Ein neu gebautes Ferienhaus mit 350 m² in einer ruhigen Straße am Waldrand in Heyd (Durbuy). Auf Wunsch gemachte Betten bei Ankunft. Persönlicher Empfang durch den Eigentümer."],
+"14 personen":["14 personnes","14 guests","14 Personen"],
+"8 slaapkamers":["8 chambres","8 bedrooms","8 Schlafzimmer"],
+"Sauna & hot tub":["Sauna & bain nordique","Sauna & hot tub","Sauna & Hot Tub"],
+"Tuin van 20 are":["Jardin de 20 ares","2,000 m² garden","Garten von 20 Ar"],
+"Laadpaal 7,4 kW":["Borne de recharge 7,4 kW","7.4 kW EV charger","Ladestation 7,4 kW"],
+"Bekijk vrije data":["Voir les dates libres","See available dates","Freie Termine ansehen"],
+"Vakantiewoning El Couleye: natuurstenen gevel met carport":["Gîte El Couleye : façade en pierre naturelle avec carport","El Couleye holiday home: natural stone façade with carport","Ferienhaus El Couleye: Natursteinfassade mit Carport"],
+"Plaats voor de hele familie":["De la place pour toute la famille","Room for the whole family","Platz für die ganze Familie"],
+"Een groot huis voor gezinnen, vrienden en families. Binnen is het in elk seizoen comfortabel, en buiten wacht het bos.":["Une grande maison pour familles et amis. Confortable en toute saison à l’intérieur, et dehors, la forêt vous attend.","A large house for families and groups of friends. Comfortable indoors in every season, with the forest right outside.","Ein großes Haus für Familien und Freunde. Drinnen zu jeder Jahreszeit gemütlich, draußen wartet der Wald."],
+"Ontspanningsruimte met pooltafel en ligstoelen":["Salle de détente avec billard et transats","Games room with pool table and loungers","Entspannungsraum mit Billardtisch und Liegen"],
+"Wellness":["Bien-être","Wellness","Wellness"],
+"Finse sauna voor 4 personen":["Sauna finlandais pour 4 personnes","Finnish sauna for 4","Finnische Sauna für 4 Personen"],
+"Houtgestookte hot tub voor 4–6 personen":["Bain nordique au feu de bois pour 4 à 6 personnes","Wood-fired hot tub for 4–6","Holzbefeuerter Hot Tub für 4–6 Personen"],
+"Bubbelbad":["Baignoire à remous","Whirlpool bath","Whirlpool-Badewanne"],
+"Gebruik van sauna, bubbelbad en hot tub zit in de prijs":["Sauna, baignoire à remous et bain nordique compris dans le prix","Use of sauna, whirlpool bath and hot tub included in the price","Sauna, Whirlpool und Hot Tub im Preis inbegriffen"],
+"Omheinde tuin met grasveld":["Jardin clôturé avec pelouse","Fenced garden with lawn","Eingezäunter Garten mit Rasen"],
+"Voor kinderen":["Pour les enfants","For children","Für Kinder"],
+"Grote trampoline, schommel, glijbaan":["Grand trampoline, balançoire, toboggan","Large trampoline, swing, slide","Großes Trampolin, Schaukel, Rutsche"],
+"Speelhuisje en zandbak":["Cabane de jeu et bac à sable","Playhouse and sandpit","Spielhaus und Sandkasten"],
+"Speelhoek in de ontspanningsruimte":["Coin jeux dans la salle de détente","Play corner in the games room","Spielecke im Entspannungsraum"],
+"2 kinderstoelen, babybed en verzorgingstafel":["2 chaises hautes, lit bébé et table à langer","2 high chairs, cot and changing table","2 Hochstühle, Babybett und Wickeltisch"],
+"Leefruimte met zithoek en eettafel":["Séjour avec coin salon et table à manger","Living area with lounge and dining table","Wohnbereich mit Sitzecke und Esstisch"],
+"Comfort":["Confort","Comfort","Komfort"],
+"Vloerverwarming en houtkachel":["Chauffage par le sol et poêle à bois","Underfloor heating and wood stove","Fußbodenheizung und Holzofen"],
+"Open keuken met kookeiland en grote BBQ":["Cuisine ouverte avec îlot et grand barbecue","Open kitchen with island and large BBQ","Offene Küche mit Kochinsel und großem Grill"],
+"Wifi in het hele huis, 2 smart-tv's met streaming":["Wi-Fi dans toute la maison, 2 smart TV avec streaming","Wi-Fi throughout, 2 smart TVs with streaming","WLAN im ganzen Haus, 2 Smart-TVs mit Streaming"],
+"Parking voor 8 wagens, carport voor 2 en een laadpaal":["Parking pour 8 voitures, carport pour 2 et borne de recharge","Parking for 8 cars, carport for 2 and an EV charger","Parkplätze für 8 Autos, Carport für 2 und eine Ladestation"],
+"Indeling over drie verdiepingen":["Aménagement sur trois niveaux","Layout over three floors","Aufteilung auf drei Etagen"],
+"8 slaapkamers, 8 douches en 5 aparte toiletten.":["8 chambres, 8 douches et 5 toilettes séparées.","8 bedrooms, 8 showers and 5 separate toilets.","8 Schlafzimmer, 8 Duschen und 5 separate Toiletten."],
+"Verdieping":["Étage","First floor","Obergeschoss"],
+"Zes slaapkamers: vijf met een tweepersoonsbed en één met een stapelbed en een uitschuifbed. Twee badkamers en twee aparte toiletten.":["Six chambres : cinq avec un lit double et une avec lits superposés et lit gigogne. Deux salles de bains et deux toilettes séparées.","Six bedrooms: five with a double bed and one with bunk beds and a pull-out bed. Two bathrooms and two separate toilets.","Sechs Schlafzimmer: fünf mit Doppelbett und eines mit Etagenbett und Ausziehbett. Zwei Badezimmer und zwei separate Toiletten."],
+"Foto vergroten:":["Agrandir la photo :","Enlarge photo:","Foto vergrößern:"],
+"Gelijkvloers":["Rez-de-chaussée","Ground floor","Erdgeschoss"],
+"Leefruimte met houtkachel en bar, open keuken met kookeiland, een berging die ook als inkomhal dient, een lounge met tv en twee toiletten. Het terras aan de voorkant (60 m²) is deels overdekt.":["Séjour avec poêle à bois et bar, cuisine ouverte avec îlot, un débarras servant aussi de hall d’entrée, un salon avec TV et deux toilettes. La terrasse avant (60 m²) est en partie couverte.","Living room with wood stove and bar, open kitchen with island, a utility room that doubles as entrance hall, a lounge with TV and two toilets. The front terrace (60 m²) is partly covered.","Wohnraum mit Holzofen und Bar, offene Küche mit Kochinsel, ein Abstellraum, der auch als Eingangsbereich dient, eine Lounge mit TV und zwei Toiletten. Die vordere Terrasse (60 m²) ist teilweise überdacht."],
+"Onderverdieping":["Niveau inférieur","Lower floor","Untergeschoss"],
+"Twee tweepersoonskamers, elk met een eigen douche en lavabo. Een ontspanningsruimte met bar, pooltafel, ligstoelen, een kinderspeelhoek en een lounge met tv. Verder een Finse sauna, een toilet en toegang tot het achterterras (60 m²) met de houtgestookte hot tub.":["Deux chambres doubles, chacune avec douche et lavabo privés. Une salle de détente avec bar, billard, transats, coin jeux pour enfants et salon avec TV. Également un sauna finlandais, des toilettes et l’accès à la terrasse arrière (60 m²) avec le bain nordique au feu de bois.","Two double bedrooms, each with its own shower and washbasin. A games room with bar, pool table, loungers, a children’s play corner and a lounge with TV. Also a Finnish sauna, a toilet and access to the back terrace (60 m²) with the wood-fired hot tub.","Zwei Doppelzimmer, jeweils mit eigener Dusche und Waschbecken. Ein Entspannungsraum mit Bar, Billardtisch, Liegen, Kinderspielecke und Lounge mit TV. Außerdem eine finnische Sauna, eine Toilette und Zugang zur hinteren Terrasse (60 m²) mit dem holzbefeuerten Hot Tub."],
+"Tuin":["Jardin","Garden","Garten"],
+"± 20 are":["± 20 ares","± 2,000 m²","± 20 Ar"],
+"Volledig omheind met grasveld, speeltoestellen, badminton en tennis. Ideaal voor kinderen.":["Entièrement clôturé, avec pelouse, jeux, badminton et tennis. Idéal pour les enfants.","Fully fenced with lawn, play equipment, badminton and tennis. Ideal for children.","Vollständig eingezäunt mit Rasen, Spielgeräten, Badminton und Tennis. Ideal für Kinder."],
+"77 foto's van binnen en buiten, in de zomer en in de sneeuw. Klik op een foto om ze groot te bekijken.":["77 photos de l’intérieur et de l’extérieur, en été comme sous la neige. Cliquez sur une photo pour l’agrandir.","77 photos inside and out, in summer and in the snow. Click a photo to enlarge it.","77 Fotos von innen und außen, im Sommer und im Schnee. Klicken Sie auf ein Foto, um es zu vergrößern."],
+"Filter foto's":["Filtrer les photos","Filter photos","Fotos filtern"],
+"Toon alle foto's":["Voir toutes les photos","Show all photos","Alle Fotos anzeigen"],
+"Fotoviewer":["Visionneuse de photos","Photo viewer","Fotoansicht"],
+"Sluiten":["Fermer","Close","Schließen"],
+"Vorige foto":["Photo précédente","Previous photo","Vorheriges Foto"],
+"Volgende foto":["Photo suivante","Next photo","Nächstes Foto"],
+"Beschikbaarheid en boeking":["Disponibilités et réservation","Availability and booking","Verfügbarkeit und Buchung"],
+"Klik op een vrije aankomstdag (vrijdag of maandag) en kies daarna uw vertrekdag. U ziet meteen de totaalprijs. Daarna stuurt u uw aanvraag door, en we bevestigen binnen 24 uur.":["Cliquez sur un jour d’arrivée libre (vendredi ou lundi), puis choisissez votre jour de départ. Le prix total s’affiche aussitôt. Envoyez ensuite votre demande : nous confirmons dans les 24 heures.","Click a free arrival day (Friday or Monday), then choose your departure day. You will see the total price straight away. Then send your request and we will confirm within 24 hours.","Klicken Sie auf einen freien Anreisetag (Freitag oder Montag) und wählen Sie dann Ihren Abreisetag. Der Gesamtpreis wird sofort angezeigt. Senden Sie anschließend Ihre Anfrage – wir bestätigen innerhalb von 24 Stunden."],
+"Vorige maanden":["Mois précédents","Previous months","Vorherige Monate"],
+"Volgende maanden":["Mois suivants","Next months","Nächste Monate"],
+"Mogelijke aankomst":["Arrivée possible","Possible arrival","Mögliche Anreise"],
+"Mogelijk vertrek":["Départ possible","Possible departure","Mögliche Abreise"],
+"Bezet":["Occupé","Booked","Belegt"],
+"Uw verblijf":["Votre séjour","Your stay","Ihr Aufenthalt"],
+"Afwijkende periodes kunnen steeds aangevraagd worden, vermeld het bij uw vraag aub. Wij bezorgen u waar mogelijk een aangepaste prijs.":["D’autres périodes peuvent toujours être demandées : mentionnez-le dans votre demande. Nous vous proposerons si possible un prix adapté.","Other periods can always be requested – please mention it in your request. Where possible we will send you a tailored price.","Abweichende Zeiträume können jederzeit angefragt werden – bitte in Ihrer Anfrage angeben. Wir machen Ihnen nach Möglichkeit einen angepassten Preis."],
+"Kies eerst een aankomstdag in de kalender.":["Choisissez d’abord un jour d’arrivée dans le calendrier.","First choose an arrival day in the calendar.","Wählen Sie zuerst einen Anreisetag im Kalender."],
+"Volwassenen":["Adultes","Adults","Erwachsene"],
+"Kinderen":["Enfants","Children","Kinder"],
+"Naam":["Nom","Name","Name"],
+"E-mail":["E-mail","Email","E-Mail"],
+"Telefoon":["Téléphone","Phone","Telefon"],
+"(optioneel)":["(facultatif)","(optional)","(optional)"],
+"Bericht":["Message","Message","Nachricht"],
+"Bijzondere wensen, gelegenheid, vragen…":["Souhaits particuliers, occasion, questions…","Special requests, occasion, questions…","Besondere Wünsche, Anlass, Fragen…"],
+"Ik ga akkoord met de huisregels (geen huisdieren zonder akkoord, niet roken binnen, geen vrijgezellenfeesten of jeugdgroepen zonder schriftelijk akkoord).":["J’accepte le règlement de la maison (pas d’animaux sans accord, interdiction de fumer à l’intérieur, pas d’enterrements de vie de garçon/jeune fille ni de groupes de jeunes sans accord écrit).","I agree to the house rules (no pets without permission, no smoking indoors, no stag/hen parties or youth groups without written permission).","Ich akzeptiere die Hausordnung (keine Haustiere ohne Zustimmung, kein Rauchen im Haus, keine Junggesellenabschiede oder Jugendgruppen ohne schriftliche Zustimmung)."],
+"Laat dit veld leeg":["Laissez ce champ vide","Leave this field empty","Dieses Feld leer lassen"],
+"Boekingsaanvraag versturen":["Envoyer la demande de réservation","Send booking request","Buchungsanfrage senden"],
+"Prijzen 2026–2027":["Prix 2026–2027","Prices 2026–2027","Preise 2026–2027"],
+"Periode":["Période","Period","Zeitraum"],
+"Weekend":["Week-end","Weekend","Wochenende"],
+"Lang weekend":["Long week-end","Long weekend","Langes Wochenende"],
+"Midweek":["Midweek","Midweek","Midweek"],
+"Week":["Semaine","Week","Woche"],
+"Weekend: vrijdag 16:00 tot zondag 19:00. Lang weekend: vrijdag 16:00 tot maandag 10:00. Midweek: maandag 16:00 tot vrijdag 10:00. Week: vrijdag tot vrijdag of maandag tot maandag, 16:00 tot 10:00. Een midweek buiten de vakanties met minder dan 10 personen of minder dan 4 nachten: prijs op aanvraag.":["Week-end : du vendredi 16h00 au dimanche 19h00. Long week-end : du vendredi 16h00 au lundi 10h00. Midweek : du lundi 16h00 au vendredi 10h00. Semaine : du vendredi au vendredi ou du lundi au lundi, de 16h00 à 10h00. Midweek hors vacances scolaires avec moins de 10 personnes ou moins de 4 nuits : prix sur demande.","Weekend: Friday 16:00 to Sunday 19:00. Long weekend: Friday 16:00 to Monday 10:00. Midweek: Monday 16:00 to Friday 10:00. Week: Friday to Friday or Monday to Monday, 16:00 to 10:00. Midweek outside school holidays with fewer than 10 guests or fewer than 4 nights: price on request.","Wochenende: Freitag 16:00 bis Sonntag 19:00. Langes Wochenende: Freitag 16:00 bis Montag 10:00. Midweek: Montag 16:00 bis Freitag 10:00. Woche: Freitag bis Freitag oder Montag bis Montag, 16:00 bis 10:00. Midweek außerhalb der Ferien mit weniger als 10 Personen oder weniger als 4 Nächten: Preis auf Anfrage."],
+"Bijkomende kosten":["Frais supplémentaires","Additional costs","Zusätzliche Kosten"],
+"Eindschoonmaak (verplicht)":["Nettoyage final (obligatoire)","Final cleaning (compulsory)","Endreinigung (obligatorisch)"],
+"Energie en afval (we/mid/week)":["Énergie et déchets (WE/midweek/semaine)","Energy and waste (weekend/midweek/week)","Energie und Abfall (WE/Midweek/Woche)"],
+"Toeristenbelasting (per persoon per dag)":["Taxe de séjour (par personne et par jour)","Tourist tax (per person per day)","Kurtaxe (pro Person und Tag)"],
+"Waarborg":["Caution","Deposit","Kaution"],
+", terugbetaald binnen 10 dagen na vertrek":[", remboursée dans les 10 jours après le départ",", refunded within 10 days of departure",", Rückzahlung innerhalb von 10 Tagen nach Abreise"],
+"Gebruik van sauna, bubbelbad en hot tub is inbegrepen.":["Sauna, baignoire à remous et bain nordique compris.","Use of sauna, whirlpool bath and hot tub is included.","Sauna, Whirlpool und Hot Tub sind inbegriffen."],
+"In de omgeving":["Dans les environs","In the area","In der Umgebung"],
+"Winkels":["Commerces","Shops","Einkaufen"],
+"Bakker":["Boulangerie","Bakery","Bäckerei"],
+"Spar, bakker, slager en elke zondagvoormiddag markt":["Spar, boulangerie, boucherie et marché chaque dimanche matin","Spar, bakery, butcher and a market every Sunday morning","Spar, Bäckerei, Metzgerei und jeden Sonntagvormittag Markt"],
+"Delhaize, Spar, Aldi, Carrefour, bakker en slager":["Delhaize, Spar, Aldi, Carrefour, boulangerie et boucherie","Delhaize, Spar, Aldi, Carrefour, bakery and butcher","Delhaize, Spar, Aldi, Carrefour, Bäckerei und Metzgerei"],
+"Restaurants & cafés in het dorp":["Restaurants & cafés au village","Restaurants & cafés in the village","Restaurants & Cafés im Dorf"],
+"Restaurant en grill":["Restaurant et grill","Restaurant and grill","Restaurant und Grill"],
+"Hotel, restaurant en brasserie":["Hôtel, restaurant et brasserie","Hotel, restaurant and brasserie","Hotel, Restaurant und Brasserie"],
+"Bezienswaardigheden & activiteiten":["À voir & à faire","Sights & activities","Sehenswürdigkeiten & Aktivitäten"],
+"Museum en dolmens":["Musée et dolmens","Museum and dolmens","Museum und Dolmen"],
+"Vespa-verhuur Fanzel/Erezée":["Location de Vespa Fanzel/Erezée","Vespa hire Fanzel/Erezée","Vespa-Verleih Fanzel/Erezée"],
+"Op een Vespa door de Ardennen":["Les Ardennes en Vespa","Explore the Ardennes by Vespa","Mit der Vespa durch die Ardennen"],
+"Labyrint Barvaux-sur-Ourthe":["Labyrinthe de Barvaux-sur-Ourthe","Barvaux-sur-Ourthe maze","Labyrinth Barvaux-sur-Ourthe"],
+"Doolhof in de maïsvelden":["Labyrinthe dans les champs de maïs","Maze in the cornfields","Irrgarten im Maisfeld"],
+"Kasteelruïne in Logne/Vieuxville":["Ruines du château à Logne/Vieuxville","Castle ruins in Logne/Vieuxville","Burgruine in Logne/Vieuxville"],
+"Chocolaterie in Erezée (Briscol)":["Chocolaterie à Erezée (Briscol)","Chocolate maker in Erezée (Briscol)","Chocolaterie in Erezée (Briscol)"],
+"Historisch centrum Durbuy":["Centre historique de Durbuy","Durbuy historic centre","Historisches Zentrum von Durbuy"],
+"Kleinste stadje ter wereld, met kerstmarkt":["La plus petite ville du monde, avec marché de Noël","The “smallest town in the world”, with Christmas market","Die „kleinste Stadt der Welt“, mit Weihnachtsmarkt"],
+"Skipiste Baraque de Fraiture":["Piste de ski Baraque de Fraiture","Baraque de Fraiture ski slope","Skipiste Baraque de Fraiture"],
+"Skiën en sleeën in de winter":["Ski et luge en hiver","Skiing and sledging in winter","Skifahren und Rodeln im Winter"],
+"Golf in Méan":["Golf à Méan","Golf in Méan","Golf in Méan"],
+"Wandeling vanaf 6 km langs de enige bergrivier van België":["Promenade à partir de 6 km le long de la seule rivière de montagne de Belgique","Walks from 6 km along Belgium’s only mountain stream","Wanderung ab 6 km entlang des einzigen Gebirgsbachs Belgiens"],
+"Brouwerij La Chouffe":["Brasserie La Chouffe","La Chouffe brewery","Brauerei La Chouffe"],
+"Brouwerijbezoek in Achouffe (Houffalize)":["Visite de la brasserie à Achouffe (Houffalize)","Brewery tour in Achouffe (Houffalize)","Brauereibesichtigung in Achouffe (Houffalize)"],
+"Pretparken":["Parcs de loisirs","Theme parks","Freizeitparks"],
+"Avonturenpark":["Parc d’aventure","Adventure park","Abenteuerpark"],
+"Natuurpark met boomwandelpad":["Parc nature avec sentier dans les arbres","Nature park with treetop walk","Naturpark mit Baumwipfelpfad"],
+"Tuin met figuren in buxus":["Jardin de sculptures en buis","Garden of boxwood sculptures","Garten mit Buchsbaumfiguren"],
+"Pretpark bij de watervallen van Coo":["Parc d’attractions près des cascades de Coo","Theme park by the Coo waterfalls","Freizeitpark an den Wasserfällen von Coo"],
+"Dierenparken":["Parcs animaliers","Animal parks","Tierparks"],
+"Safaripark":["Parc safari","Safari park","Safaripark"],
+"Wildpark":["Parc à gibier","Wildlife park","Wildpark"],
+"Dierenpark met klimparcours":["Parc animalier avec parcours d’escalade","Animal park with climbing course","Tierpark mit Kletterparcours"],
+"Grotten":["Grottes","Caves","Grotten"],
+"Grotten van Hotton":["Grottes de Hotton","Hotton Caves","Grotten von Hotton"],
+"Grotten van Remouchamps":["Grottes de Remouchamps","Remouchamps Caves","Grotten von Remouchamps"],
+"Grot van Comblain":["Grotte de Comblain","Comblain Cave","Grotte von Comblain"],
+"Grotten van Han":["Grottes de Han","Han Caves","Grotten von Han"],
+"Veelgestelde vragen":["Questions fréquentes","Frequently asked questions","Häufige Fragen"],
+"Zijn de bedden opgemaakt bij aankomst?":["Les lits sont-ils faits à l’arrivée ?","Are the beds made up on arrival?","Sind die Betten bei Ankunft gemacht?"],
+"Dat is mogelijk tegen betaling: vermeld het in uw boekingsaanvraag, dan zijn de bedden opgemaakt wanneer u aankomt. Wij sturen u een prijsopgave hiervoor.":["C’est possible moyennant supplément : mentionnez-le dans votre demande de réservation et les lits seront faits à votre arrivée. Nous vous enverrons un devis.","This is possible for an extra charge: mention it in your booking request and the beds will be made up when you arrive. We will send you a quote.","Das ist gegen Aufpreis möglich: Geben Sie es in Ihrer Buchungsanfrage an, dann sind die Betten bei Ihrer Ankunft gemacht. Wir senden Ihnen ein Preisangebot."],
+"Mogen huisdieren mee?":["Les animaux sont-ils admis ?","Are pets allowed?","Sind Haustiere erlaubt?"],
+"Nee, huisdieren zijn in principe niet toegelaten, tenzij in overleg met de eigenaar (kleine hond).":["En principe non, sauf accord du propriétaire (petit chien).","In principle no, unless agreed with the owner (small dog).","Grundsätzlich nicht, außer nach Absprache mit dem Eigentümer (kleiner Hund)."],
+"Mag er gerookt worden?":["Peut-on fumer ?","Is smoking allowed?","Darf geraucht werden?"],
+"Binnen niet: er hangt rookdetectie. Buiten op het terras of in de tuin mag u wel roken.":["Pas à l’intérieur : la maison est équipée de détecteurs de fumée. Vous pouvez fumer sur la terrasse ou dans le jardin.","Not indoors: the house has smoke detectors. You may smoke on the terrace or in the garden.","Nicht im Haus: Es gibt Rauchmelder. Auf der Terrasse oder im Garten dürfen Sie rauchen."],
+"Zijn vrijgezellenfeesten of jeugdgroepen mogelijk?":["Les EVG/EVJF ou groupes de jeunes sont-ils acceptés ?","Are stag/hen parties or youth groups allowed?","Sind Junggesellenabschiede oder Jugendgruppen möglich?"],
+"Enkel met voorafgaand schriftelijk akkoord van de eigenaar. De waarborg kan dan hoger zijn.":["Uniquement avec l’accord écrit préalable du propriétaire. La caution peut alors être plus élevée.","Only with the owner’s prior written permission. The deposit may then be higher.","Nur mit vorheriger schriftlicher Zustimmung des Eigentümers. Die Kaution kann dann höher sein."],
+"Hoe verloopt de betaling?":["Comment se passe le paiement ?","How does payment work?","Wie erfolgt die Zahlung?"],
+"Na uw aanvraag ontvangt u een bevestiging met de betalingsvoorwaarden (voorschot 40% totale huurprijs), huurvoorwaarden en een huurcontract. Uw boeking is pas definitief na ondertekening huurcontract en ontvangst van het voorschot.":["Après votre demande, vous recevez une confirmation avec les conditions de paiement (acompte de 40 % du prix total de location), les conditions de location et un contrat de location. Votre réservation n’est définitive qu’après signature du contrat et réception de l’acompte.","After your request you will receive a confirmation with the payment terms (40% deposit of the total rental price), the rental conditions and a rental contract. Your booking is only final once the contract is signed and the deposit has been received.","Nach Ihrer Anfrage erhalten Sie eine Bestätigung mit den Zahlungsbedingungen (Anzahlung 40 % des Gesamtmietpreises), den Mietbedingungen und einem Mietvertrag. Ihre Buchung ist erst nach Unterzeichnung des Mietvertrags und Eingang der Anzahlung verbindlich."],
+"Wat zeggen onze gasten?":["Ce que disent nos hôtes","What our guests say","Was unsere Gäste sagen"],
+"Lees de ervaringen van eerdere gasten, of laat zelf een review achter na uw verblijf.":["Lisez les avis de nos hôtes précédents, ou laissez vous-même un avis après votre séjour.","Read reviews from previous guests, or leave your own after your stay.","Lesen Sie die Erfahrungen früherer Gäste oder hinterlassen Sie nach Ihrem Aufenthalt selbst eine Bewertung."],
+"Google-reviews":["Avis Google","Google reviews","Google-Bewertungen"],
+"Vragen over de woning of een verblijf op maat? Bel of mail ons gerust.":["Des questions sur la maison ou un séjour sur mesure ? N’hésitez pas à nous appeler ou à nous écrire.","Questions about the house or a tailor-made stay? Feel free to call or email us.","Fragen zum Haus oder zu einem individuellen Aufenthalt? Rufen Sie uns gerne an oder schreiben Sie uns."],
+"Telefoon:":["Téléphone :","Phone:","Telefon:"],
+"E-mail:":["E-mail :","Email:","E-Mail:"],
+"Adres:":["Adresse :","Address:","Adresse:"],
+"Beschikbaarheid bekijken":["Voir les disponibilités","Check availability","Verfügbarkeit ansehen"],
+"Route in Google Maps":["Itinéraire dans Google Maps","Directions in Google Maps","Route in Google Maps"],
+"Aankomst en vertrek":["Arrivée et départ","Arrival and departure","An- und Abreise"],
+"vr 16:00 → zo 19:00":["ven 16h00 → dim 19h00","Fri 16:00 → Sun 19:00","Fr 16:00 → So 19:00"],
+"vr 16:00 → ma 10:00":["ven 16h00 → lun 10h00","Fri 16:00 → Mon 10:00","Fr 16:00 → Mo 10:00"],
+"ma 16:00 → vr 10:00":["lun 16h00 → ven 10h00","Mon 16:00 → Fri 10:00","Mo 16:00 → Fr 10:00"],
+"ma/vr 16:00 → ma/vr 10:00":["lun/ven 16h00 → lun/ven 10h00","Mon/Fri 16:00 → Mon/Fri 10:00","Mo/Fr 16:00 → Mo/Fr 10:00"],
+"© 2026 Vakantiewoning El Couleye · Heyd (Durbuy)":["© 2026 Gîte El Couleye · Heyd (Durbuy)","© 2026 El Couleye holiday home · Heyd (Durbuy)","© 2026 Ferienhaus El Couleye · Heyd (Durbuy)"],
+"Achterzijde met terras":["Arrière de la maison avec terrasse","Back of the house with terrace","Rückseite mit Terrasse"],
+"Badkamer":["Salle de bains","Bathroom","Badezimmer"],
+"Douche":["Douche","Shower","Dusche"],
+"Eetruimte en keuken":["Salle à manger et cuisine","Dining area and kitchen","Essbereich und Küche"],
+"Eettafel":["Table à manger","Dining table","Esstisch"],
+"El Couleye in de winter":["El Couleye en hiver","El Couleye in winter","El Couleye im Winter"],
+"Finse sauna":["Sauna finlandais","Finnish sauna","Finnische Sauna"],
+"Gevel bij avond":["Façade le soir","Façade at night","Fassade am Abend"],
+"Hot tub in de sneeuw":["Bain nordique sous la neige","Hot tub in the snow","Hot Tub im Schnee"],
+"Houtgestookte hot tub":["Bain nordique au feu de bois","Wood-fired hot tub","Holzbefeuerter Hot Tub"],
+"Ingang bij avond":["Entrée le soir","Entrance at night","Eingang am Abend"],
+"Kamer met stapelbed":["Chambre avec lits superposés","Bedroom with bunk beds","Zimmer mit Etagenbett"],
+"Keuken":["Cuisine","Kitchen","Küche"],
+"Keuken met bar":["Cuisine avec bar","Kitchen with bar","Küche mit Bar"],
+"Keuken met kookeiland":["Cuisine avec îlot","Kitchen with island","Küche mit Kochinsel"],
+"Kinderspeelhoek":["Coin jeux pour enfants","Children’s play corner","Kinderspielecke"],
+"Kookeiland":["Îlot de cuisine","Kitchen island","Kochinsel"],
+"Lange eettafel":["Grande table à manger","Long dining table","Langer Esstisch"],
+"Leefruimte":["Séjour","Living room","Wohnraum"],
+"Lounge":["Salon","Lounge","Lounge"],
+"Lounge benedenverdieping":["Salon au niveau inférieur","Lower-floor lounge","Lounge im Untergeschoss"],
+"Naambord El Couleye":["Panneau El Couleye","El Couleye sign","Namensschild El Couleye"],
+"Naamsteen bij de ingang":["Pierre gravée à l’entrée","Name stone at the entrance","Namensstein am Eingang"],
+"Ontspanningsruimte":["Salle de détente","Games room","Entspannungsraum"],
+"Ontspanningsruimte met ligstoelen":["Salle de détente avec transats","Games room with loungers","Entspannungsraum mit Liegen"],
+"Overdekt terras":["Terrasse couverte","Covered terrace","Überdachte Terrasse"],
+"Overdekt terras bij avond":["Terrasse couverte le soir","Covered terrace at night","Überdachte Terrasse am Abend"],
+"Parking vooraan":["Parking à l’avant","Front parking","Parkplatz vorne"],
+"Pooltafel":["Billard","Pool table","Billardtisch"],
+"Slaapkamer":["Chambre","Bedroom","Schlafzimmer"],
+"Slaapkamer met douche":["Chambre avec douche","Bedroom with shower","Schlafzimmer mit Dusche"],
+"Slaapkamer met houten wand":["Chambre avec mur en bois","Bedroom with wooden wall","Schlafzimmer mit Holzwand"],
+"Slaapkamer met eigen douche":["Chambre avec douche privée","Bedroom with private shower","Schlafzimmer mit eigener Dusche"],
+"Terras":["Terrasse","Terrace","Terrasse"],
+"Terras achteraan":["Terrasse arrière","Back terrace","Hintere Terrasse"],
+"Terras met ligstoelen":["Terrasse avec transats","Terrace with loungers","Terrasse mit Liegen"],
+"Terras vooraan":["Terrasse avant","Front terrace","Vordere Terrasse"],
+"Toilet":["Toilettes","Toilet","Toilette"],
+"Tuin vooraan":["Jardin avant","Front garden","Vorgarten"],
+"Voorkant vanaf de straat":["Façade côté rue","Front view from the street","Vorderansicht von der Straße"],
+"Wasruimte":["Buanderie","Laundry room","Waschraum"],
+"Woning":["La maison","The house","Das Haus"],
+"Woning en tuin":["Maison et jardin","House and garden","Haus und Garten"],
+"Woning met carport":["Maison avec carport","House with carport","Haus mit Carport"],
+"Zithoek":["Coin salon","Seating area","Sitzecke"],
+"Zithoek met tv":["Coin salon avec TV","Seating area with TV","Sitzecke mit TV"],
+"Alle":["Toutes","All","Alle"],
+"Buiten":["Extérieur","Outside","Außen"],
+"Leefruimte & keuken":["Séjour & cuisine","Living area & kitchen","Wohnbereich & Küche"],
+"Slaapkamers & badkamers":["Chambres & salles de bains","Bedrooms & bathrooms","Schlaf- & Badezimmer"],
+"Wellness & ontspanning":["Bien-être & détente","Wellness & relaxation","Wellness & Entspannung"],
+"Bij avond":["Le soir","At night","Am Abend"],
+"In de winter":["En hiver","In winter","Im Winter"],
+"Laagseizoen (jan–maart)":["Basse saison (janv.–mars)","Low season (Jan–Mar)","Nebensaison (Jan.–März)"],
+"Middenseizoen (apr, jun, sep, nov, dec)":["Moyenne saison (avr., juin, sept., nov., déc.)","Mid season (Apr, Jun, Sep, Nov, Dec)","Zwischensaison (Apr., Juni, Sept., Nov., Dez.)"],
+"Hoogseizoen (mei, jul, aug, okt)":["Haute saison (mai, juil., août, oct.)","High season (May, Jul, Aug, Oct)","Hauptsaison (Mai, Juli, Aug., Okt.)"],
+"Krokus- en voorjaarsvakantie":["Vacances de carnaval et de printemps","February half-term and spring holidays","Karnevals- und Frühlingsferien"],
+"Paasvakantie en Nederlandse meivakantie":["Vacances de Pâques et vacances de mai néerlandaises","Easter holidays and Dutch May holidays","Osterferien und niederländische Maiferien"],
+"Paasweekend / paasweek":["Week-end / semaine de Pâques","Easter weekend / Easter week","Osterwochenende / Osterwoche"],
+"Pinksteren":["Pentecôte","Whitsun","Pfingsten"],
+"1 mei / 11 november":["1er mai / 11 novembre","1 May / 11 November","1. Mai / 11. November"],
+"Hemelvaart":["Ascension","Ascension Day","Christi Himmelfahrt"],
+"Herfstvakantie (BE & NL)":["Vacances d’automne (BE & NL)","Autumn half-term (BE & NL)","Herbstferien (BE & NL)"],
+"Kerstperiode":["Période de Noël","Christmas period","Weihnachtszeit"],
+"Nieuwjaar (enkel per week)":["Nouvel An (uniquement à la semaine)","New Year (weekly only)","Neujahr (nur wochenweise)"],
+"Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.":["Aperçu : les dates occupées ci-dessous sont fictives. Dès que l’agenda Google est relié, vous verrez ici les vraies disponibilités.","Preview: the booked dates below are fictitious. Once the Google Calendar is connected, you will see the real availability here.","Vorschau: Die belegten Termine unten sind fiktiv. Sobald der Google-Kalender verbunden ist, sehen Sie hier die echte Verfügbarkeit."],
+"De beschikbaarheid kon niet geladen worden. Stuur gerust een aanvraag, dan controleren we het voor u.":["Les disponibilités n’ont pas pu être chargées. Envoyez-nous quand même votre demande, nous vérifierons pour vous.","Availability could not be loaded. Feel free to send a request and we will check for you.","Die Verfügbarkeit konnte nicht geladen werden. Senden Sie uns gerne eine Anfrage, wir prüfen es für Sie."],
+"<b>Stap 1:</b> kies uw aankomstdag (omrand in het groen).":["<b>Étape 1 :</b> choisissez votre jour d’arrivée (encadré en vert).","<b>Step 1:</b> choose your arrival day (outlined in green).","<b>Schritt 1:</b> Wählen Sie Ihren Anreisetag (grün umrandet)."],
+"<b>Stap 2:</b> kies uw vertrekdag (omrand in het oranje), of kies hiernaast.":["<b>Étape 2 :</b> choisissez votre jour de départ (encadré en orange), ou choisissez à côté.","<b>Step 2:</b> choose your departure day (outlined in orange), or pick an option alongside.","<b>Schritt 2:</b> Wählen Sie Ihren Abreisetag (orange umrandet) oder wählen Sie daneben."],
+"<b>Klaar:</b> vul hiernaast uw gegevens in.":["<b>C’est prêt :</b> complétez vos coordonnées à côté.","<b>Done:</b> fill in your details alongside.","<b>Fertig:</b> Geben Sie daneben Ihre Daten ein."],
+"Aankomst":["Arrivée","Arrival","Anreise"],
+"Vertrek":["Départ","Departure","Abreise"],
+"Aankomst:":["Arrivée :","Arrival:","Anreise:"],
+"Klik in de kalender op een aankomstdag:<br><b>vrijdag</b> voor een weekend, lang weekend of week,<br><b>maandag</b> voor een midweek of week.":["Cliquez sur un jour d’arrivée dans le calendrier :<br><b>vendredi</b> pour un week-end, long week-end ou une semaine,<br><b>lundi</b> pour un midweek ou une semaine.","Click an arrival day in the calendar:<br><b>Friday</b> for a weekend, long weekend or week,<br><b>Monday</b> for a midweek or week.","Klicken Sie im Kalender auf einen Anreisetag:<br><b>Freitag</b> für ein Wochenende, langes Wochenende oder eine Woche,<br><b>Montag</b> für ein Midweek oder eine Woche."],
+"Kies hoe lang u blijft:":["Choisissez la durée de votre séjour :","Choose how long you will stay:","Wählen Sie die Dauer Ihres Aufenthalts:"],
+"{0} nachten":["{0} nuits","{0} nights","{0} Nächte"],
+"tot {0}, {1}":["jusqu’au {0}, {1}","until {0}, {1}","bis {0}, {1}"],
+"huur {0}":["location {0}","rent {0}","Miete {0}"],
+"prijs op aanvraag":["prix sur demande","price on request","Preis auf Anfrage"],
+"niet beschikbaar":["non disponible","not available","nicht verfügbar"],
+"Midweek met minder dan 10 personen buiten de vakanties: we bezorgen u een prijs op maat.":["Midweek hors vacances avec moins de 10 personnes : nous vous proposerons un prix sur mesure.","Midweek outside school holidays with fewer than 10 guests: we will send you a tailored price.","Midweek außerhalb der Ferien mit weniger als 10 Personen: Wir machen Ihnen einen individuellen Preis."],
+"{0} ({1} n.)":["{0} ({1} n.)","{0} ({1} n.)","{0} ({1} N.)"],
+"op aanvraag":["sur demande","on request","auf Anfrage"],
+"Eindschoonmaak":["Nettoyage final","Final cleaning","Endreinigung"],
+"Energie & afval":["Énergie & déchets","Energy & waste","Energie & Abfall"],
+"Toeristentaks ({0} p.)":["Taxe de séjour ({0} p.)","Tourist tax ({0} p.)","Kurtaxe ({0} P.)"],
+"Totaal":["Total","Total","Gesamt"],
+"Waarborg*":["Caution*","Deposit*","Kaution*"],
+"* Waarborg wordt terugbetaald binnen 10 dagen.":["* La caution est remboursée dans les 10 jours.","* The deposit is refunded within 10 days.","* Die Kaution wird innerhalb von 10 Tagen zurückgezahlt."],
+"Indicatieve prijs: wij bevestigen u die nog via mail en bij akkoord maken wij een huurcontract op.":["Prix indicatif : nous vous le confirmerons par e-mail et, en cas d’accord, nous établirons un contrat de location.","Indicative price: we will confirm it by email and, once agreed, draw up a rental contract.","Unverbindlicher Preis: Wir bestätigen ihn per E-Mail und erstellen bei Einverständnis einen Mietvertrag."],
+"← Andere verblijfsduur kiezen":["← Choisir une autre durée","← Choose a different length of stay","← Andere Aufenthaltsdauer wählen"],
+"Maximaal {0} personen.":["Maximum {0} personnes.","Maximum {0} guests.","Maximal {0} Personen."],
+"Vul uw naam in.":["Veuillez indiquer votre nom.","Please enter your name.","Bitte geben Sie Ihren Namen ein."],
+"Vul een geldig e-mailadres in.":["Veuillez indiquer une adresse e-mail valide.","Please enter a valid email address.","Bitte geben Sie eine gültige E-Mail-Adresse ein."],
+"Gelieve akkoord te gaan met de huisregels.":["Veuillez accepter le règlement de la maison.","Please agree to the house rules.","Bitte akzeptieren Sie die Hausordnung."],
+"Bezig met versturen…":["Envoi en cours…","Sending…","Wird gesendet…"],
+"Naam ontbreekt":["Nom manquant","Name missing","Name fehlt"],
+"Ongeldig e-mailadres":["Adresse e-mail non valide","Invalid email address","Ungültige E-Mail-Adresse"],
+"Ongeldige data":["Dates non valides","Invalid dates","Ungültige Daten"],
+"Ongeldige uren":["Heures non valides","Invalid times","Ungültige Uhrzeiten"],
+"Bericht te lang":["Message trop long","Message too long","Nachricht zu lang"],
+"Aantal personen moet tussen 1 en 14 liggen":["Le nombre de personnes doit être compris entre 1 et 14","The number of guests must be between 1 and 14","Die Personenzahl muss zwischen 1 und 14 liegen"],
+"Te veel aanvragen, probeer later opnieuw.":["Trop de demandes, veuillez réessayer plus tard.","Too many requests, please try again later.","Zu viele Anfragen, bitte versuchen Sie es später erneut."],
+"Serverfout":["Erreur du serveur","Server error","Serverfehler"],
+"Bedankt, {0}!":["Merci, {0} !","Thank you, {0}!","Vielen Dank, {0}!"],
+"Uw aanvraag is goed ontvangen. U krijgt binnen 24 uur een bevestiging op {0}.":["Votre demande a bien été reçue. Vous recevrez une confirmation dans les 24 heures à l’adresse {0}.","Your request has been received. You will receive a confirmation at {0} within 24 hours.","Ihre Anfrage ist eingegangen. Sie erhalten innerhalb von 24 Stunden eine Bestätigung an {0}."],
+"Het versturen lukte niet automatisch. Verstuur deze aanvraag via e-mail naar {0}.":["L’envoi automatique n’a pas fonctionné. Envoyez cette demande par e-mail à {0}.","Sending automatically did not work. Please send this request by email to {0}.","Das automatische Senden hat nicht funktioniert. Senden Sie diese Anfrage per E-Mail an {0}."],
+"Bijna klaar: verstuur deze aanvraag via e-mail naar {0}.":["Presque terminé : envoyez cette demande par e-mail à {0}.","Almost done: send this request by email to {0}.","Fast geschafft: Senden Sie diese Anfrage per E-Mail an {0}."],
+"E-mail openen":["Ouvrir l’e-mail","Open email","E-Mail öffnen"],
+"Tekst kopiëren":["Copier le texte","Copy text","Text kopieren"],
+"Gekopieerd":["Copié","Copied","Kopiert"],
+"Kopiëren lukte niet":["La copie a échoué","Copying failed","Kopieren fehlgeschlagen"],
+"Taal":["Langue","Language","Sprache"]};
+const LANGS=[['nl','Nederlands'],['fr','Français'],['en','English'],['de','Deutsch']],LI={fr:0,en:1,de:2},LOC={nl:'nl-BE',fr:'fr-BE',en:'en-GB',de:'de-DE'};
+let lang='nl';
+try{const q=new URLSearchParams(location.search).get('lang');let st=null;try{st=localStorage.getItem('lang')}catch(x){}
+ const nv=(navigator.languages||[navigator.language||'nl']).map(x=>String(x).slice(0,2).toLowerCase());lang=[q,st,...nv].find(x=>x&&LOC[x])||'nl'}catch(x){}
+const t=(s,...a)=>{let r=lang==='nl'?s:((TR[s]||[])[LI[lang]]||s);a.forEach((v,i)=>{r=r.split('{'+i+'}').join(v)});return r};
+const trText=s=>{const m=s.match(/^Foto vergroten: (.*)$/);return m?t('Foto vergroten:')+' '+t(m[1]):t(s)};
+const DOW=()=>[0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang],{weekday:'short'}).replace('.',''));
+function applyStatic(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const pe=n.parentElement;if(!pe||pe.closest('script,style,svg'))continue;
+  if(n.__nl===undefined)n.__nl=n.nodeValue;const m=n.__nl.match(/^(\s*)([\s\S]*?)(\s*)$/);if(m[2])n.nodeValue=m[1]+trText(m[2])+m[3]}
+ document.querySelectorAll('[alt],[placeholder],[aria-label],[title]').forEach(e=>{e.__nla=e.__nla||{};
+  for(const a of ['alt','placeholder','aria-label','title']){if(!e.hasAttribute(a))continue;if(e.__nla[a]===undefined)e.__nla[a]=e.getAttribute(a);e.setAttribute(a,trText(e.__nla[a]))}})}
+function langUI(){$('#langbtn').innerHTML=`<svg class="flag" aria-hidden="true"><use href="#f-${lang}"/></svg><span>${lang.toUpperCase()}</span>`;
+ $('#langmenu').innerHTML=LANGS.map(([k,nm])=>`<button type="button" data-l="${k}" lang="${k}" aria-current="${k===lang}"><svg class="flag" aria-hidden="true"><use href="#f-${k}"/></svg>${nm}</button>`).join('')}
+const langMenu=open=>{$('#langmenu').hidden=!open;$('#langbtn').setAttribute('aria-expanded',open)};
+$('#langbtn').addEventListener('click',e=>{e.stopPropagation();langMenu($('#langmenu').hidden)});
+$('#langmenu').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;langMenu(false);setLang(b.dataset.l);$('#langbtn').focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.lang'))langMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#langmenu').hidden){langMenu(false);$('#langbtn').focus()}});
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(x){}document.documentElement.lang=l;applyStatic();langUI();gallery();renderPrices();render();
+ const b=$('#bform button[type=submit]');if(b&&!b.disabled)b.textContent=t('Boekingsaanvraag versturen')}
+document.documentElement.lang=lang;applyStatic();langUI();
+
 
 /* gallery */
 let cat='alle',showAll=false,lbList=[],lbI=0,lastFocus=null;
-const tile=(f,c,i)=>`<button type="button" class="gi" data-i="${i}" aria-label="Foto vergroten: ${esc(c)}"><span>${esc(c)}</span><img loading="lazy" src="${IMG(f)}" alt="${esc(c)}" onerror="this.remove()"></button>`;
+const tile=(f,c,i)=>`<button type="button" class="gi" data-i="${i}" aria-label="${esc(t('Foto vergroten:')+' '+c)}"><span>${esc(c)}</span><img loading="lazy" src="${IMG(f)}" alt="${esc(c)}" onerror="this.remove()"></button>`;
 const catList=()=>PHOTOS.filter(p=>cat==='alle'||p[1]===cat);
 function gallery(){const list=catList(),cols=getComputedStyle($('#ggrid')).gridTemplateColumns.split(' ').length,lim=showAll||cat!=='alle'?list.length:cols*(cols>=6?3:cols>=4?4:5)-3;
- $('#chips').innerHTML=CATS.map(([k,l])=>{const n=k==='alle'?PHOTOS.length:PHOTOS.filter(p=>p[1]===k).length;return `<button type="button" class="tab" data-c="${k}" aria-pressed="${k===cat}">${l}<small>${n}</small></button>`}).join('');
- $('#ggrid').innerHTML=list.slice(0,lim).map((p,i)=>tile(p[0],p[2],i)).join('');
+ $('#chips').innerHTML=CATS.map(([k,l])=>{const n=k==='alle'?PHOTOS.length:PHOTOS.filter(p=>p[1]===k).length;return `<button type="button" class="tab" data-c="${k}" aria-pressed="${k===cat}">${t(l)}<small>${n}</small></button>`}).join('');
+ $('#ggrid').innerHTML=list.slice(0,lim).map((p,i)=>tile(p[0],t(p[2]),i)).join('');
  $('#more').hidden=lim>=list.length}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;gallery()});
 $('#more').onclick=()=>{showAll=true;gallery()};
@@ -394,8 +701,8 @@ function lbShow(){const[f,c]=lbList[lbI];$('#lbpic').src=IMG(f);$('#lbpic').alt=
 function lbOpen(list,i){lbList=list;lbI=i;lastFocus=document.activeElement;$('#lb').hidden=false;document.body.style.overflow='hidden';lbShow();$('#lbx').focus()}
 function lbClose(){$('#lb').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
 const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
-$('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;lbOpen(catList().map(p=>[p[0],p[2]]),+b.dataset.i)});
-document.querySelectorAll('.thumbs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const bs=[...t.querySelectorAll('.tb')];lbOpen(bs.map(x=>[x.dataset.ph,x.getAttribute('aria-label').replace('Foto vergroten: ','')]),bs.indexOf(b))}));
+$('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;lbOpen(catList().map(p=>[p[0],t(p[2])]),+b.dataset.i)});
+document.querySelectorAll('.thumbs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const bs=[...t.querySelectorAll('.tb')];lbOpen(bs.map(x=>[x.dataset.ph,(x.querySelector('img')||{}).alt||'']),bs.indexOf(b))}));
 document.querySelectorAll('.cimg').forEach(im=>{im.style.cursor='zoom-in';im.addEventListener('click',()=>lbOpen([[im.getAttribute('src').split('/').pop(),im.alt]],0))});
 $('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbGo(-1);$('#lbn').onclick=()=>lbGo(1);
 $('#lbimg').addEventListener('click',e=>{if(e.target.id==='lbimg')lbClose()});
@@ -406,7 +713,8 @@ gallery();
 
 /* price table */
 const langOf=r=>r.lang!==undefined?r.lang:(r.weekend?r.weekend+EXTRA_NIGHT:null);
-$('#ptable').innerHTML=Object.values(RATES).map(r=>`<tr><td>${r.l}</td>${['weekend','lang','midweek','week'].map(t=>{const v=t==='lang'?langOf(r):r[t];return `<td class="n">${v?eur(v):'–'}</td>`}).join('')}</tr>`).join('');
+function renderPrices(){$('#ptable').innerHTML=Object.values(RATES).map(r=>`<tr><td>${t(r.l)}</td>${['weekend','lang','midweek','week'].map(t=>{const v=t==='lang'?langOf(r):r[t];return `<td class="n">${v?eur(v):'–'}</td>`}).join('')}</tr>`).join('')}
+renderPrices();
 
 /* availability */
 let busy=[],mode='demo',offset=0,sel=null,opt=null;
@@ -443,40 +751,40 @@ function renderCal(){
  if(sel&&opt){for(let i=0;i<OPTS[opt].n;i++)selSet.add(ymd(add(sel,i)));depKey=ymd(add(sel,OPTS[opt].n))}
  let html='';
  for(let m=0;m<2;m++){const f=new Date(base.getFullYear(),base.getMonth()+m,1),days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),lead=(f.getDay()+6)%7;
-  html+=`<div class="month"><h3>${f.toLocaleDateString('nl-BE',{month:'long',year:'numeric'})}</h3><div class="days">${['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dow">${x}</div>`).join('')}${'<span></span>'.repeat(lead)}`;
+  html+=`<div class="month"><h3>${f.toLocaleDateString(LOC[lang],{month:'long',year:'numeric'})}</h3><div class="days">${DOW().map(x=>`<div class="dow">${x}</div>`).join('')}${'<span></span>'.repeat(lead)}`;
   for(let d=1;d<=days;d++){const dt=new Date(f.getFullYear(),f.getMonth(),d),k=ymd(dt);let c='d',attr='';
    if(dt<=today)c+=' past';else if(nightBusy(dt))c+=' busy';
-   if(depMap[k]){c+=' depo';attr=`data-o="${depMap[k]}" aria-label="Vertrek ${fmt(dt)} (${OPTS[depMap[k]].label})"`}
-   else if(arrOk(dt)){c+=' arr';attr=`data-d="${k}" aria-label="Aankomst ${fmt(dt)}"`}
+   if(depMap[k]){c+=' depo';attr=`data-o="${depMap[k]}" aria-label="${t('Vertrek')} ${fmt(dt)} (${t(OPTS[depMap[k]].label)})"`}
+   else if(arrOk(dt)){c+=' arr';attr=`data-d="${k}" aria-label="${t('Aankomst')} ${fmt(dt)}"`}
    if(selSet.has(k))c+=' sel';if(k===depKey)c+=' dep';
    html+=attr?`<button type="button" class="${c}" ${attr}>${d}</button>`:`<div class="${c}">${d}</div>`}
   html+='</div></div>'}
  $('#months').innerHTML=html;
  const a=new Date(base),b=new Date(base.getFullYear(),base.getMonth()+1,1);
- $('#crange').textContent=a.toLocaleDateString('nl-BE',{month:'short'})+' – '+b.toLocaleDateString('nl-BE',{month:'short',year:'numeric'});
+ $('#crange').textContent=a.toLocaleDateString(LOC[lang],{month:'short'})+' – '+b.toLocaleDateString(LOC[lang],{month:'short',year:'numeric'});
  $('#cprev').disabled=offset<=0;$('#cnext').disabled=offset>=CONFIG.MONTHS_AHEAD-2;
- $('#calnote').innerHTML=(mode==='demo'?'<p class="note">Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.</p>'
-  :mode==='error'?'<p class="note warn">De beschikbaarheid kon niet geladen worden. Stuur gerust een aanvraag, dan controleren we het voor u.</p>':'')
-  +`<p class="step">${!sel?'<b>Stap 1:</b> kies uw aankomstdag (omrand in het groen).':!opt?'<b>Stap 2:</b> kies uw vertrekdag (omrand in het oranje), of kies hiernaast.':'<b>Klaar:</b> vul hiernaast uw gegevens in.'}</p>`}
+ $('#calnote').innerHTML=(mode==='demo'?'<p class="note">'+t('Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.')+'</p>'
+  :mode==='error'?'<p class="note warn">'+t('De beschikbaarheid kon niet geladen worden. Stuur gerust een aanvraag, dan controleren we het voor u.')+'</p>':'')
+  +`<p class="step">${t(!sel?'<b>Stap 1:</b> kies uw aankomstdag (omrand in het groen).':!opt?'<b>Stap 2:</b> kies uw vertrekdag (omrand in het oranje), of kies hiernaast.':'<b>Klaar:</b> vul hiernaast uw gegevens in.')}</p>`}
 
 function people(){return(+$('#ad').value||0)+(+$('#ch').value||0)}
 function quote(){if(!sel||!opt)return null;const o=OPTS[opt],n=o.n,p=Math.max(people(),1),r=rate(sel,opt),tax=1.5*p*n;
  return{o,n,r,rent:r.price,tax,dep:add(sel,n),total:r.price==null?null:r.price+195+o.util+tax}}
 function renderSum(){const q=quote();$('#bform').hidden=!q;
- if(!sel){$('#summary').innerHTML='<p class="empty">Klik in de kalender op een aankomstdag:<br><b>vrijdag</b> voor een weekend, lang weekend of week,<br><b>maandag</b> voor een midweek of week.</p>';return}
- if(!q){$('#summary').innerHTML=`<p><b>Aankomst:</b> ${esc(sfmt(sel))}, 16:00</p><p style="margin-bottom:8px">Kies hoe lang u blijft:</p>`+optsFor(sel).map(k=>{const o=OPTS[k],ok=optOk(sel,k),dep=add(sel,o.n),pr=rate(sel,k).price;
-   return `<button type="button" class="optbtn" data-o="${k}" ${ok?'':'disabled'}><b>${o.label}</b> <span>${o.n} nachten</span><br><small>tot ${esc(sfmt(dep))}, ${o.outT} · ${ok?(pr?'huur '+eur(pr):'prijs op aanvraag'):'niet beschikbaar'}</small></button>`}).join('');return}
- const warn=opt==='midweek'&&people()<10?'<p class="note">Midweek met minder dan 10 personen buiten de vakanties: we bezorgen u een prijs op maat.</p>':'';
+ if(!sel){$('#summary').innerHTML='<p class="empty">'+t('Klik in de kalender op een aankomstdag:<br><b>vrijdag</b> voor een weekend, lang weekend of week,<br><b>maandag</b> voor een midweek of week.')+'</p>';return}
+ if(!q){$('#summary').innerHTML=`<p><b>${t('Aankomst:')}</b> ${esc(sfmt(sel))}, 16:00</p><p style="margin-bottom:8px">${t('Kies hoe lang u blijft:')}</p>`+optsFor(sel).map(k=>{const o=OPTS[k],ok=optOk(sel,k),dep=add(sel,o.n),pr=rate(sel,k).price;
+   return `<button type="button" class="optbtn" data-o="${k}" ${ok?'':'disabled'}><b>${t(o.label)}</b> <span>${t('{0} nachten',o.n)}</span><br><small>${t('tot {0}, {1}',esc(sfmt(dep)),o.outT)} · ${ok?(pr?t('huur {0}',eur(pr)):t('prijs op aanvraag')):t('niet beschikbaar')}</small></button>`}).join('');return}
+ const warn=opt==='midweek'&&people()<10?'<p class="note">'+t('Midweek met minder dan 10 personen buiten de vakanties: we bezorgen u een prijs op maat.')+'</p>':'';
  $('#summary').innerHTML=`<dl>
-  <dt>Aankomst</dt><dd>${esc(sfmt(sel))}, 16:00</dd>
-  <dt>Vertrek</dt><dd>${esc(sfmt(q.dep))}, ${q.o.outT}</dd>
-  <dt>${q.o.label} (${q.n} n.)</dt><dd>${q.rent==null?'op aanvraag':eur(q.rent)}</dd>
-  <dt style="grid-column:1/-1;font-size:13px;margin-top:-4px">${esc(q.r.l)}</dt>
-  <dt>Eindschoonmaak</dt><dd>${eur(195)}</dd><dt>Energie &amp; afval</dt><dd>${eur(q.o.util)}</dd>
-  <dt>Toeristentaks (${people()} p.)</dt><dd>${eur(q.tax)}</dd>
-  <dt class="tot">Totaal</dt><dd class="tot">${q.total==null?'op aanvraag':eur(q.total)}</dd>
-  <dt>Waarborg*</dt><dd>${eur(750)}</dd></dl>${warn}<p style="font-size:13px;color:var(--muted)">* Waarborg wordt terugbetaald binnen 10 dagen.<br>Indicatieve prijs: wij bevestigen u die nog via mail en bij akkoord maken wij een huurcontract op.</p>
-  <button type="button" class="linkbtn" data-reset>← Andere verblijfsduur kiezen</button>`}
+  <dt>${t('Aankomst')}</dt><dd>${esc(sfmt(sel))}, 16:00</dd>
+  <dt>${t('Vertrek')}</dt><dd>${esc(sfmt(q.dep))}, ${q.o.outT}</dd>
+  <dt>${t('{0} ({1} n.)',t(q.o.label),q.n)}</dt><dd>${q.rent==null?t('op aanvraag'):eur(q.rent)}</dd>
+  <dt style="grid-column:1/-1;font-size:13px;margin-top:-4px">${esc(t(q.r.l))}</dt>
+  <dt>${t('Eindschoonmaak')}</dt><dd>${eur(195)}</dd><dt>${esc(t('Energie & afval'))}</dt><dd>${eur(q.o.util)}</dd>
+  <dt>${t('Toeristentaks ({0} p.)',people())}</dt><dd>${eur(q.tax)}</dd>
+  <dt class="tot">${t('Totaal')}</dt><dd class="tot">${q.total==null?t('op aanvraag'):eur(q.total)}</dd>
+  <dt>${t('Waarborg*')}</dt><dd>${eur(750)}</dd></dl>${warn}<p style="font-size:13px;color:var(--muted)">${t('* Waarborg wordt terugbetaald binnen 10 dagen.')}<br>${t('Indicatieve prijs: wij bevestigen u die nog via mail en bij akkoord maken wij een huurcontract op.')}</p>
+  <button type="button" class="linkbtn" data-reset>${t('← Andere verblijfsduur kiezen')}</button>`}
 function render(){renderCal();renderSum()}
 $('#months').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-d]');if(!b)return;
  if(b.dataset.o)opt=b.dataset.o;else{sel=parse(b.dataset.d);opt=null}
@@ -486,25 +794,25 @@ $('#cprev').onclick=()=>{offset=Math.max(0,offset-1);renderCal()};$('#cnext').on
 ['#ad','#ch'].forEach(s=>$(s).addEventListener('input',renderSum));
 
 $('#bform').addEventListener('submit',async e=>{e.preventDefault();const err=$('#err');const q=quote();
- if(!q)return;if(people()>CONFIG.MAX){err.textContent='Maximaal '+CONFIG.MAX+' personen.';return}
- if(!$('#nm').value.trim()){err.textContent='Vul uw naam in.';$('#nm').focus();return}
- if(!/^\S+@\S+\.\S+$/.test($('#em').value)){err.textContent='Vul een geldig e-mailadres in.';$('#em').focus();return}
- if(!$('#ok').checked){err.textContent='Gelieve akkoord te gaan met de huisregels.';return}
+ if(!q)return;if(people()>CONFIG.MAX){err.textContent=t('Maximaal {0} personen.',CONFIG.MAX);return}
+ if(!$('#nm').value.trim()){err.textContent=t('Vul uw naam in.');$('#nm').focus();return}
+ if(!/^\S+@\S+\.\S+$/.test($('#em').value)){err.textContent=t('Vul een geldig e-mailadres in.');$('#em').focus();return}
+ if(!$('#ok').checked){err.textContent=t('Gelieve akkoord te gaan met de huisregels.');return}
  err.textContent='';
- const data={naam:$('#nm').value.trim(),email:$('#em').value.trim(),telefoon:$('#ph').value.trim(),type:q.o.label,aankomst:fmt(sel),vertrek:fmt(q.dep),nachten:q.n,
-  volwassenen:+$('#ad').value,kinderen:+$('#ch').value,periode:q.r.l,huurprijs:q.rent??'op aanvraag',totaal_indicatief:q.total??'op aanvraag',bericht:$('#msg').value.trim()};
+ const data={naam:$('#nm').value.trim(),email:$('#em').value.trim(),telefoon:$('#ph').value.trim(),type:q.o.label,aankomst:fmtNL(sel),vertrek:fmtNL(q.dep),nachten:q.n,
+  volwassenen:+$('#ad').value,kinderen:+$('#ch').value,periode:q.r.l,huurprijs:q.rent??'op aanvraag',totaal_indicatief:q.total??'op aanvraag',bericht:$('#msg').value.trim(),taal:LANGS.find(x=>x[0]===lang)[1]};
  const text=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
  let sent=false,uncertain=false;const btn=e.submitter||$('#bform button[type=submit]');
- if(CONFIG.FORM_ENDPOINT){btn.disabled=true;btn.textContent='Bezig met versturen…';
+ if(CONFIG.FORM_ENDPOINT){btn.disabled=true;btn.textContent=t('Bezig met versturen…');
   const payload={...data,aankomst_iso:ymd(sel),vertrek_iso:ymd(q.dep),in_tijd:'16:00',uit_tijd:q.o.outT,website:$('#hp').value};
-  try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();sent=r.ok&&j.ok===true;if(!sent&&j.error){btn.disabled=false;btn.textContent='Boekingsaanvraag versturen';err.textContent=j.error;return}}
+  try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();sent=r.ok&&j.ok===true;if(!sent&&j.error){btn.disabled=false;btn.textContent=t('Boekingsaanvraag versturen');err.textContent=t(j.error);return}}
   catch(x){uncertain=true}}
  const mail='mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Boekingsaanvraag '+data.type+' '+data.aankomst)+'&body='+encodeURIComponent(text);
  $('#bform').hidden=true;const dn=$('#done');dn.hidden=false;
- dn.innerHTML=sent?`<p class="note"><b>Bedankt, ${esc(data.naam)}!</b> Uw aanvraag is goed ontvangen. U krijgt binnen 24 uur een bevestiging op ${esc(data.email)}.</p>`
-  :`<p class="note">${uncertain?'Het versturen lukte niet automatisch. Verstuur':'Bijna klaar: verstuur'} deze aanvraag via e-mail naar <b>${CONFIG.EMAIL}</b>.</p><pre style="white-space:pre-wrap;font-size:13px;background:var(--moss);padding:12px;border-radius:10px">${esc(text)}</pre>
-   <div class="cta"><a class="btn" href="${mail}">E-mail openen</a><button class="btn ghost" type="button" id="cp">Tekst kopiëren</button></div>`;
- const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent='Gekopieerd'}catch(x){cp.textContent='Kopiëren lukte niet'}}});
+ dn.innerHTML=sent?`<p class="note"><b>${t('Bedankt, {0}!',esc(data.naam))}</b> ${t('Uw aanvraag is goed ontvangen. U krijgt binnen 24 uur een bevestiging op {0}.',esc(data.email))}</p>`
+  :`<p class="note">${t(uncertain?'Het versturen lukte niet automatisch. Verstuur deze aanvraag via e-mail naar {0}.':'Bijna klaar: verstuur deze aanvraag via e-mail naar {0}.','<b>'+CONFIG.EMAIL+'</b>')}</p><pre style="white-space:pre-wrap;font-size:13px;background:var(--moss);padding:12px;border-radius:10px">${esc(text)}</pre>
+   <div class="cta"><a class="btn" href="${mail}">${t('E-mail openen')}</a><button class="btn ghost" type="button" id="cp">${t('Tekst kopiëren')}</button></div>`;
+ const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent=t('Gekopieerd')}catch(x){cp.textContent=t('Kopiëren lukte niet')}}});
 
 render();loadBusy().then(render);
 }

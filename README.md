@@ -48,3 +48,9 @@ Photos are loaded from `https://www.elcouleye.be/gallery_gen/` (the existing fol
 After changing `Code.gs` later: **Deploy → Manage deployments → Edit → Version: New version**, so the URL stays the same.
 
 `BLOCK_DATES` in `Code.gs`: `false` (default) = a request does **not** block the dates on the website; it only blocks once you change/confirm the booking in your calendar. `true` = the dates show as busy as soon as a request comes in.
+
+## Talen (NL / FR / EN / DE)
+De site is in het Nederlands geschreven; de vertalingen staan in `TR` bovenaan het script (`"Nederlandse tekst":["Frans","Engels","Duits"]`).
+- **Tekst wijzigen:** pas de Nederlandse tekst in de HTML aan **en** dezelfde sleutel in `TR` (anders valt die zin terug op Nederlands).
+- Taalkeuze: knop met vlag rechtsboven. De site kiest automatisch de taal van de browser, onthoudt de keuze, en `?lang=fr` (of `en`, `de`, `nl`) in de link forceert een taal.
+- Aanvragen komen altijd in het Nederlands binnen, met de taal van de bezoeker vermeld ("Taal website").
