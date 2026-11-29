@@ -54,3 +54,19 @@ De site is in het Nederlands geschreven; de vertalingen staan in `TR` bovenaan h
 - **Tekst wijzigen:** pas de Nederlandse tekst in de HTML aan **en** dezelfde sleutel in `TR` (anders valt die zin terug op Nederlands).
 - Taalkeuze: knop met vlag rechtsboven. De site kiest automatisch de taal van de browser, onthoudt de keuze, en `?lang=fr` (of `en`, `de`, `nl`) in de link forceert een taal.
 - Aanvragen komen altijd in het Nederlands binnen, met de taal van de bezoeker vermeld ("Taal website").
+
+## Statistieken (AWStats)
+AWStats leest de logbestanden van de server, dus het blijft gewoon werken. Laat de mappen `/awstats/`, `/gallery_gen/` en `/stats/` op de server staan.
+
+Extra tellers zonder cookies: bij een actie vraagt de site een leeg bestand op uit `/stats/`, dat AWStats als pagina telt. Bekijk ze in AWStats onder **Pagina-URL's** (alles in `/stats/`):
+
+| Bestand | Betekenis |
+|---|---|
+| `taal-nl/fr/en/de.html` | bezoek in die taal (1× per bezoek per taal) |
+| `fotos-bekeken.html` | fotoviewer geopend (1× per bezoek) |
+| `kalender-aankomst.html` | aankomstdag gekozen in de kalender (1× per bezoek) |
+| `verblijf-weekend/lang/midweek/week.html` | verblijfsduur gekozen |
+| `aanvraag-verstuurd.html` | boekingsaanvraag automatisch verstuurd |
+| `aanvraag-via-mail.html` | aanvraag via de e-mailknop (automatisch versturen lukte niet) |
+
+Uitzetten: `STATS:''` in `CONFIG`.

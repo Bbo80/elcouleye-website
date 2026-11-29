@@ -348,6 +348,7 @@ const CONFIG={
  API_KEY:'AIzaSyA4WsvkPJmRxOeiylVuWxdjT6SmfTATiXc',            // Google Calendar API-sleutel (leeg = demomodus met voorbeelddata)
  FORM_ENDPOINT:'https://script.google.com/macros/s/AKfycbxDslrLzcEhVx57F44ru7o-CJVHqiYVJAz8PkqhHBuy3ENY2_B3ZoYMx97zENaa-dkTIA/exec',      // URL van de Google Apps Script-webapp: 'https://script.google.com/macros/s/.../exec' (leeg = e-mail openen)
  EMAIL:'info@elcouleye.be',
+ STATS:'/stats/',       // tellers voor AWStats (map met lege .html-bestanden); leeg = uit
  MAX:16, MONTHS_AHEAD:25
 };
 // Verblijfsopties: aankomstdag(en) (1 = maandag, 5 = vrijdag), aantal nachten, vertrekuur, energiekost.
@@ -668,6 +669,9 @@ try{const q=new URLSearchParams(location.search).get('lang');let st=null;try{st=
 const t=(s,...a)=>{let r=lang==='nl'?s:((TR[s]||[])[LI[lang]]||s);a.forEach((v,i)=>{r=r.split('{'+i+'}').join(v)});return r};
 const trText=s=>{const m=s.match(/^Foto vergroten: (.*)$/);return m?t('Foto vergroten:')+' '+t(m[1]):t(s)};
 const DOW=()=>[0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang],{weekday:'short'}).replace('.',''));
+// Privacyvriendelijke teller: vraagt een leeg bestand op van de eigen server, AWStats telt het als paginabezoek. Geen cookies.
+function track(name,once){if(!CONFIG.STATS)return;try{if(once){if(sessionStorage.getItem('s-'+name))return;sessionStorage.setItem('s-'+name,1)}}catch(x){}
+ try{fetch(CONFIG.STATS+name+'.html?r='+Date.now(),{cache:'no-store',credentials:'omit',keepalive:true}).catch(()=>{})}catch(x){}}
 function applyStatic(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const pe=n.parentElement;if(!pe||pe.closest('script,style,svg'))continue;
@@ -681,9 +685,9 @@ $('#langbtn').addEventListener('click',e=>{e.stopPropagation();langMenu($('#lang
 $('#langmenu').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;langMenu(false);setLang(b.dataset.l);$('#langbtn').focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('.lang'))langMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#langmenu').hidden){langMenu(false);$('#langbtn').focus()}});
-function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(x){}document.documentElement.lang=l;applyStatic();langUI();gallery();renderPrices();render();
+function setLang(l){lang=l;track('taal-'+l,1);try{localStorage.setItem('lang',l)}catch(x){}document.documentElement.lang=l;applyStatic();langUI();gallery();renderPrices();render();
  const b=$('#bform button[type=submit]');if(b&&!b.disabled)b.textContent=t('Boekingsaanvraag versturen')}
-document.documentElement.lang=lang;applyStatic();langUI();
+document.documentElement.lang=lang;applyStatic();langUI();track('taal-'+lang,1);
 
 
 /* gallery */
@@ -698,7 +702,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if
 $('#more').onclick=()=>{showAll=true;gallery()};
 function lbShow(){const[f,c]=lbList[lbI];$('#lbpic').src=IMG(f);$('#lbpic').alt=c;$('#lbcap').textContent=c;$('#lbcount').textContent=(lbI+1)+' / '+lbList.length;
  const nx=new Image();nx.src=IMG(lbList[(lbI+1)%lbList.length][0])}
-function lbOpen(list,i){lbList=list;lbI=i;lastFocus=document.activeElement;$('#lb').hidden=false;document.body.style.overflow='hidden';lbShow();$('#lbx').focus()}
+function lbOpen(list,i){track('fotos-bekeken',1);lbList=list;lbI=i;lastFocus=document.activeElement;$('#lb').hidden=false;document.body.style.overflow='hidden';lbShow();$('#lbx').focus()}
 function lbClose(){$('#lb').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
 const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
 $('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;lbOpen(catList().map(p=>[p[0],t(p[2])]),+b.dataset.i)});
@@ -787,9 +791,9 @@ function renderSum(){const q=quote();$('#bform').hidden=!q;
   <button type="button" class="linkbtn" data-reset>${t('← Andere verblijfsduur kiezen')}</button>`}
 function render(){renderCal();renderSum()}
 $('#months').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-d]');if(!b)return;
- if(b.dataset.o)opt=b.dataset.o;else{sel=parse(b.dataset.d);opt=null}
+ if(b.dataset.o){opt=b.dataset.o;track('verblijf-'+opt)}else{sel=parse(b.dataset.d);opt=null;track('kalender-aankomst',1)}
  render();if(innerWidth<960)$('.sum').scrollIntoView({behavior:'smooth',block:'start'})});
-$('#summary').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-reset]');if(!b||b.disabled)return;opt=b.dataset.o||null;render()});
+$('#summary').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-reset]');if(!b||b.disabled)return;opt=b.dataset.o||null;if(opt)track('verblijf-'+opt);render()});
 $('#cprev').onclick=()=>{offset=Math.max(0,offset-1);renderCal()};$('#cnext').onclick=()=>{offset++;renderCal()};
 ['#ad','#ch'].forEach(s=>$(s).addEventListener('input',renderSum));
 
@@ -807,6 +811,7 @@ $('#bform').addEventListener('submit',async e=>{e.preventDefault();const err=$('
   const payload={...data,aankomst_iso:ymd(sel),vertrek_iso:ymd(q.dep),in_tijd:'16:00',uit_tijd:q.o.outT,website:$('#hp').value};
   try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();sent=r.ok&&j.ok===true;if(!sent&&j.error){btn.disabled=false;btn.textContent=t('Boekingsaanvraag versturen');err.textContent=t(j.error);return}}
   catch(x){uncertain=true}}
+ track(sent?'aanvraag-verstuurd':'aanvraag-via-mail');
  const mail='mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Boekingsaanvraag '+data.type+' '+data.aankomst)+'&body='+encodeURIComponent(text);
  $('#bform').hidden=true;const dn=$('#done');dn.hidden=false;
  dn.innerHTML=sent?`<p class="note"><b>${t('Bedankt, {0}!',esc(data.naam))}</b> ${t('Uw aanvraag is goed ontvangen. U krijgt binnen 24 uur een bevestiging op {0}.',esc(data.email))}</p>`
