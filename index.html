@@ -15,8 +15,9 @@
      het vinkje "Openbaar maken" aan met optie "Alleen beschikbaar/bezet zien (details verbergen)".
   2. Maak in Google Cloud Console een API-sleutel aan, activeer "Google Calendar API",
      beperk de sleutel tot uw domein (HTTP referrer: https://www.elcouleye.be/*) en vul API_KEY in.
-  3. Optioneel: maak een gratis formulier aan op formspree.io en vul FORM_ENDPOINT in,
-     zodat aanvragen rechtstreeks in uw mailbox komen. Zonder endpoint opent de e-mailapp van de bezoeker.
+  3. Formulier: installeer apps-script/Code.gs als Google Apps Script-webapp (zie README) en vul de
+     webapp-URL in bij FORM_ENDPOINT. Elke aanvraag gaat dan per e-mail naar info@elcouleye.be en
+     komt als "Aanvraag website" in de Google Agenda. Zonder URL opent de e-mailapp van de bezoeker.
   4. Prijzen en vakantieperiodes staan in RATES en PERIODS – pas ze elk jaar aan.
 -->
 <style>
@@ -268,6 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <label for="ph">Telefoon <span style="font-weight:400">(optioneel)</span></label><input id="ph" type="tel" autocomplete="tel">
     <label for="msg">Bericht</label><textarea id="msg" placeholder="Bijzondere wensen, gelegenheid, vragen…"></textarea>
     <label class="check"><input type="checkbox" id="ok"> Ik ga akkoord met de huisregels (geen huisdieren, niet roken binnen, geen vrijgezellenfeesten of jeugdgroepen zonder schriftelijk akkoord).</label>
+    <div style="position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="hp">Laat dit veld leeg</label><input id="hp" tabindex="-1" autocomplete="off"></div>
     <p class="err" id="err"></p>
     <button class="btn" type="submit" style="width:100%;justify-content:center">Boekingsaanvraag versturen</button>
    </form>
@@ -333,7 +335,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 const CONFIG={
  CAL_ID:'infoelcouleyebe@gmail.com',
  API_KEY:'AIzaSyA4WsvkPJmRxOeiylVuWxdjT6SmfTATiXc',            // Google Calendar API-sleutel (leeg = demomodus met voorbeelddata)
- FORM_ENDPOINT:'',      // bv. 'https://formspree.io/f/xxxxxx' (leeg = e-mail openen)
+ FORM_ENDPOINT:'',      // URL van de Google Apps Script-webapp: 'https://script.google.com/macros/s/.../exec' (leeg = e-mail openen)
  EMAIL:'info@elcouleye.be',
  MAX:14, MONTHS_AHEAD:15
 };
@@ -508,12 +510,15 @@ $('#bform').addEventListener('submit',async e=>{e.preventDefault();const err=$('
  const data={naam:$('#nm').value.trim(),email:$('#em').value.trim(),telefoon:$('#ph').value.trim(),type:q.t.label,aankomst:fmt(sel),vertrek:fmt(q.dep),nachten:q.n,
   volwassenen:+$('#ad').value,kinderen:+$('#ch').value,periode:q.r.l,huurprijs:q.rent??'op aanvraag',totaal_indicatief:q.total??'op aanvraag',bericht:$('#msg').value.trim()};
  const text=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
- let sent=false;
- if(CONFIG.FORM_ENDPOINT){try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'Boekingsaanvraag '+data.aankomst})});sent=r.ok}catch(x){}}
+ let sent=false,uncertain=false;const btn=e.submitter||$('#bform button[type=submit]');
+ if(CONFIG.FORM_ENDPOINT){btn.disabled=true;btn.textContent='Bezig met versturen…';
+  const payload={...data,aankomst_iso:ymd(sel),vertrek_iso:ymd(q.dep),in_tijd:'16:00',uit_tijd:q.extra?'10:00':q.t.out.split(' ').pop(),website:$('#hp').value};
+  try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();sent=r.ok&&j.ok===true;if(!sent&&j.error){btn.disabled=false;btn.textContent='Boekingsaanvraag versturen';err.textContent=j.error;return}}
+  catch(x){uncertain=true}}
  const mail='mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Boekingsaanvraag '+data.type+' '+data.aankomst)+'&body='+encodeURIComponent(text);
  $('#bform').hidden=true;const dn=$('#done');dn.hidden=false;
  dn.innerHTML=sent?`<p class="note"><b>Bedankt, ${esc(data.naam)}!</b> Uw aanvraag is goed ontvangen. U krijgt binnen 24 uur een bevestiging op ${esc(data.email)}.</p>`
-  :`<p class="note">Bijna klaar: verstuur deze aanvraag via e-mail naar <b>${CONFIG.EMAIL}</b>.</p><pre style="white-space:pre-wrap;font-size:13px;background:var(--moss);padding:12px;border-radius:10px">${esc(text)}</pre>
+  :`<p class="note">${uncertain?'Het versturen lukte niet automatisch. Verstuur':'Bijna klaar: verstuur'} deze aanvraag via e-mail naar <b>${CONFIG.EMAIL}</b>.</p><pre style="white-space:pre-wrap;font-size:13px;background:var(--moss);padding:12px;border-radius:10px">${esc(text)}</pre>
    <div class="cta"><a class="btn" href="${mail}">E-mail openen</a><button class="btn ghost" type="button" id="cp">Tekst kopiëren</button></div>`;
  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent='Gekopieerd'}catch(x){cp.textContent='Kopiëren lukte niet'}}});
 
