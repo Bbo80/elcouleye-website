@@ -85,18 +85,37 @@ function sendMail_(d) {
 }
 
 function addEvent_(d) {
-  const iso = (day, time) => {
-    const dt = Utilities.parseDate(day + ' ' + time, SETTINGS.TZ, 'yyyy-MM-dd HH:mm');
-    return Utilities.formatDate(dt, SETTINGS.TZ, "yyyy-MM-dd'T'HH:mm:ssXXX");
-  };
-  Calendar.Events.insert({
-    summary: 'Aanvraag website – ' + d.naam,
-    description: text_(d),
-    start: { dateTime: iso(d.aankomst_iso, d.in_tijd), timeZone: SETTINGS.TZ },
-    end: { dateTime: iso(d.vertrek_iso, d.uit_tijd), timeZone: SETTINGS.TZ },
-    transparency: SETTINGS.BLOCK_DATES ? 'opaque' : 'transparent',
-    colorId: SETTINGS.COLOR_ID
-  }, SETTINGS.CALENDAR_ID);
+  const parse = (day, time) => Utilities.parseDate(day + ' ' + time, SETTINGS.TZ, 'yyyy-MM-dd HH:mm');
+  const start = parse(d.aankomst_iso, d.in_tijd), end = parse(d.vertrek_iso, d.uit_tijd);
+  const title = 'Aanvraag website – ' + d.naam;
+
+  // Manier 1: met de dienst "Google Calendar API" (Services) -> afspraak in de hoofdagenda, als "Beschikbaar".
+  if (typeof Calendar !== 'undefined') {
+    const iso = dt => Utilities.formatDate(dt, SETTINGS.TZ, "yyyy-MM-dd'T'HH:mm:ssXXX");
+    Calendar.Events.insert({
+      summary: title, description: text_(d),
+      start: { dateTime: iso(start), timeZone: SETTINGS.TZ },
+      end: { dateTime: iso(end), timeZone: SETTINGS.TZ },
+      transparency: SETTINGS.BLOCK_DATES ? 'opaque' : 'transparent',
+      colorId: SETTINGS.COLOR_ID
+    }, SETTINGS.CALENDAR_ID);
+    return;
+  }
+
+  // Manier 2 (zonder extra dienst): aparte agenda "Aanvragen website" in hetzelfde Google-account.
+  // Die verschijnt gewoon mee in Google Agenda, maar blokkeert de data op de website niet.
+  // Met BLOCK_DATES: true komt de aanvraag wel in de hoofdagenda (en blokkeert ze de data).
+  const cal = SETTINGS.BLOCK_DATES ? CalendarApp.getCalendarById(SETTINGS.CALENDAR_ID) : requestsCalendar_();
+  const ev = cal.createEvent(title, start, end, { description: text_(d) });
+  try { ev.setColor(CalendarApp.EventColor.YELLOW); } catch (x) {}
+}
+
+function requestsCalendar_() {
+  const name = 'Aanvragen website';
+  const found = CalendarApp.getCalendarsByName(name);
+  if (found.length) return found[0];
+  const cal = CalendarApp.createCalendar(name, { color: CalendarApp.Color.YELLOW });
+  return cal;
 }
 
 function out_(o) {

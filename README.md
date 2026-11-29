@@ -40,7 +40,7 @@ Photos are loaded from `https://www.elcouleye.be/gallery_gen/` (the existing fol
 
 1. Sign in to Google as **infoelcouleyebe@gmail.com** and open https://script.google.com → **New project**. Name it "El Couleye boekingen".
 2. Replace everything in `Code.gs` with the contents of `apps-script/Code.gs` from this repository.
-3. Left menu **Services (+)** → **Google Calendar API** → **Add**.
+3. *(Optional)* Left menu **Services (+)** → **Google Calendar API** → **Add**. Or: ⚙ **Project Settings** → tick **Show "appsscript.json" manifest file in editor** → open `appsscript.json` and replace its contents with `apps-script/appsscript.json`. With this service, requests go into your main calendar as "Free". Without it, the script creates a separate yellow calendar **"Aanvragen website"** in the same Google account (shown alongside your own calendar, does not block dates).
 4. Choose the function **test** at the top and click **Run**. Allow the permissions (mail + calendar). You should get a test e-mail and a yellow test event on 1 January 2027 – delete it afterwards.
 5. **Deploy → New deployment** → type **Web app** → *Execute as*: **Me** · *Who has access*: **Anyone** → **Deploy**. Copy the web app URL (`https://script.google.com/macros/s/…/exec`).
 6. Paste that URL into `FORM_ENDPOINT` in `index.html`.
