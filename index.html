@@ -122,6 +122,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .d.arr{box-shadow:inset 0 0 0 2px var(--fir2);font-weight:700;cursor:pointer}
 :root[data-theme=dark] .d.arr{box-shadow:inset 0 0 0 2px #8fc3a7}
 .d.arr:hover,.d.hov{background:var(--moss)}
+.d.depo,.d.busy.depo{box-shadow:inset 0 0 0 2px var(--ember);font-weight:700;cursor:pointer;background:transparent;color:var(--ink);text-decoration:none}.d.depo:hover{background:color-mix(in srgb,var(--ember) 15%,transparent)}
+.step{font-size:14px;margin:0 0 10px;color:var(--muted)}
+.optbtn{display:block;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}.optbtn:hover:not([disabled]){border-color:var(--fir2);background:var(--moss)}.optbtn[disabled]{opacity:.5;cursor:default}.optbtn span{color:var(--muted);margin-left:6px}.optbtn small{color:var(--muted)}
+.linkbtn{background:none;border:0;padding:8px 0;color:var(--fir2);font:600 15px Figtree,sans-serif;cursor:pointer;min-height:44px}
 .d.sel,.d.sel:hover{background:var(--fir);color:#fff;box-shadow:none}
 .d.dep{background:color-mix(in srgb,var(--fir) 55%,transparent);color:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px;color:var(--muted)}
@@ -243,25 +247,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band moss" id="boeken"><div class="wrap">
  <h2>Beschikbaarheid en boeking</h2>
- <p class="lead">Kies het soort verblijf en klik op een omrande aankomstdag. U ziet meteen de totaalprijs. Daarna stuurt u uw aanvraag door, en we bevestigen binnen 24 uur.</p>
+ <p class="lead">Klik op een vrije aankomstdag (vrijdag of maandag) en kies daarna uw vertrekdag. U ziet meteen de totaalprijs. Daarna stuurt u uw aanvraag door, en we bevestigen binnen 24 uur.</p>
  <div class="book">
   <div class="card">
-   <div class="tabs" role="group" aria-label="Soort verblijf">
-    <button class="tab" data-t="weekend" aria-pressed="true">Weekend<small>vr → zo</small></button>
-    <button class="tab" data-t="midweek" aria-pressed="false">Midweek<small>ma → vr</small></button>
-    <button class="tab" data-t="week" aria-pressed="false">Week<small>vr → vr</small></button>
-    <button class="tab" data-t="lang" aria-pressed="false">Lang weekend<small>feestdagen</small></button>
-   </div>
-   <div id="calnote"></div><div id="lwlist" class="tabs" hidden></div>
+   <div id="calnote"></div>
    <div class="calhead"><button class="round" id="cprev" aria-label="Vorige maanden">←</button><strong id="crange"></strong><button class="round" id="cnext" aria-label="Volgende maanden">→</button></div>
    <div class="months" id="months"></div>
-   <div class="legend"><span><i style="box-shadow:inset 0 0 0 2px var(--fir2)"></i>Mogelijke aankomst</span><span><i style="background:var(--busy)"></i>Bezet</span><span><i style="background:var(--fir)"></i>Uw verblijf</span></div>
+   <div class="legend"><span><i style="box-shadow:inset 0 0 0 2px var(--fir2)"></i>Mogelijke aankomst</span><span><i style="box-shadow:inset 0 0 0 2px var(--ember)"></i>Mogelijk vertrek</span><span><i style="background:var(--busy)"></i>Bezet</span><span><i style="background:var(--fir)"></i>Uw verblijf</span></div>
   </div>
   <aside class="card sum" aria-live="polite">
    <h3>Uw verblijf</h3>
    <div id="summary"><p class="empty">Kies eerst een aankomstdag in de kalender.</p></div>
    <form id="bform" novalidate hidden>
-    <label class="check"><input type="checkbox" id="extra"> Extra nacht (weekend tot maandag 10:00, + € 120)</label>
     <div class="row2"><div><label for="ad">Volwassenen</label><input id="ad" type="number" min="1" max="14" value="10" inputmode="numeric"></div>
     <div><label for="ch">Kinderen</label><input id="ch" type="number" min="0" max="13" value="0" inputmode="numeric"></div></div>
     <label for="nm">Naam</label><input id="nm" autocomplete="name" required>
@@ -282,18 +279,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <h2>Prijzen 2026–2027</h2>
  <div class="cols">
   <div class="scroll"><table>
-   <thead><tr><th>Periode</th><th class="n">Weekend</th><th class="n">Midweek</th><th class="n">Week</th></tr></thead>
+   <thead><tr><th>Periode</th><th class="n">Weekend</th><th class="n">Lang weekend</th><th class="n">Midweek</th><th class="n">Week</th></tr></thead>
    <tbody id="ptable"></tbody></table>
-   <p style="font-size:14px;color:var(--muted);margin-top:10px">Weekend: vrijdag 16:00 tot zondag 19:00. Midweek: maandag 16:00 tot vrijdag 10:00. Week: vrijdag 16:00 tot vrijdag 10:00. Gebruik van sauna en hot tub is inbegrepen. Een midweek buiten de vakanties met minder dan 10 personen of minder dan 4 nachten: prijs op aanvraag.</p>
+   <p style="font-size:14px;color:var(--muted);margin-top:10px">Weekend: vrijdag 16:00 tot zondag 19:00. Lang weekend: vrijdag 16:00 tot maandag 10:00. Midweek: maandag 16:00 tot vrijdag 10:00. Week: vrijdag tot vrijdag of maandag tot maandag, 16:00 tot 10:00. Gebruik van sauna en hot tub is inbegrepen. Een midweek buiten de vakanties met minder dan 10 personen of minder dan 4 nachten: prijs op aanvraag.</p>
   </div>
   <div class="card"><h3>Bijkomende kosten</h3>
    <table><tbody>
     <tr><td>Eindschoonmaak (verplicht)</td><td class="n">€ 195</td></tr>
-    <tr><td>Energie en afval, weekend</td><td class="n">€ 150</td></tr>
+    <tr><td>Energie en afval, (lang) weekend</td><td class="n">€ 150</td></tr>
     <tr><td>Energie en afval, midweek</td><td class="n">€ 225</td></tr>
     <tr><td>Energie en afval, week</td><td class="n">€ 350</td></tr>
     <tr><td>Toeristenbelasting, per persoon per dag</td><td class="n">€ 1,50</td></tr>
-    <tr><td>Extra nacht (optioneel)</td><td class="n">€ 120</td></tr>
     <tr><td><b>Waarborg</b>, terugbetaald binnen 10 dagen na vertrek</td><td class="n"><b>€ 750</b></td></tr>
    </tbody></table></div>
  </div>
@@ -326,7 +322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <p><b>Telefoon:</b> <a href="tel:+32474829496">+32 474 82 94 96</a><br><b>E-mail:</b> <a href="mailto:info@elcouleye.be">info@elcouleye.be</a><br><b>Adres:</b> El Couleye 25, 6941 Heyd (Durbuy)</p>
   <div class="cta"><a class="btn" href="#boeken">Beschikbaarheid bekijken</a><a class="btn ghost" href="https://maps.google.com/?q=El+Couleye+25,+6941+Durbuy" target="_blank" rel="noopener">Route in Google Maps</a></div></div>
  <div><h3>Aankomst en vertrek</h3><table><tbody>
-  <tr><td>Weekend</td><td class="n">vr 16:00 → zo 19:00</td></tr><tr><td>Midweek</td><td class="n">ma 16:00 → vr 10:00</td></tr><tr><td>Week</td><td class="n">vr 16:00 → vr 10:00</td></tr></tbody></table></div>
+  <tr><td>Weekend</td><td class="n">vr 16:00 → zo 19:00</td></tr><tr><td>Lang weekend</td><td class="n">vr 16:00 → ma 10:00</td></tr><tr><td>Midweek</td><td class="n">ma 16:00 → vr 10:00</td></tr><tr><td>Week</td><td class="n">vr → vr of ma → ma</td></tr></tbody></table></div>
 </div></section>
 <footer><div class="wrap"><span>© 2026 Vakantiewoning El Couleye · Heyd (Durbuy)</span><span><a href="https://www.facebook.com/elcouleye/" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:info@elcouleye.be">info@elcouleye.be</a></span></div></footer>
 
@@ -339,31 +335,26 @@ const CONFIG={
  EMAIL:'info@elcouleye.be',
  MAX:14, MONTHS_AHEAD:15
 };
-const TYPES={weekend:{n:2,dow:5,label:'Weekend',in:'vrijdag 16:00',out:'zondag 19:00',util:150},
- midweek:{n:4,dow:1,label:'Midweek',in:'maandag 16:00',out:'vrijdag 10:00',util:225},
- week:{n:7,dow:5,label:'Week',in:'vrijdag 16:00',out:'vrijdag 10:00',util:350},
- lang:{n:0,dow:-1,label:'Lang weekend',in:'16:00',out:'19:00',util:150}};
-// Lange weekends: vaste aankomstdag, aantal nachten, prijs en energiekost. Jaarlijks bijwerken.
-const LONGWE=[
- {name:'Paasweekend',from:'2027-03-26',n:3,price:1495,util:150},
- {name:'Hemelvaart',from:'2027-05-06',n:3,price:1795,util:150},
- {name:'Pinksteren',from:'2027-05-14',n:3,price:1695,util:150},
- {name:'Wapenstilstand (11 november)',from:'2027-11-11',n:3,price:1395,util:150}];
-const lwAt=k=>LONGWE.find(x=>x.from===k);
-const lwOverlap=(d,n)=>LONGWE.some(x=>{for(let i=0;i<n;i++){const k=ymd(add(d,i));const f=x.from;const [y,m,dd]=f.split('-').map(Number);const e=ymd(new Date(y,m-1,dd+x.n-1));if(k>=f&&k<=e)return true}return false});
+// Verblijfsopties: aankomstdag(en) (1 = maandag, 5 = vrijdag), aantal nachten, vertrekuur, energiekost.
+const OPTS={
+ weekend:{label:'Weekend',dow:[5],n:2,outT:'19:00',util:150},
+ lang:{label:'Lang weekend',dow:[5],n:3,outT:'10:00',util:150},
+ midweek:{label:'Midweek',dow:[1],n:4,outT:'10:00',util:225},
+ week:{label:'Week',dow:[1,5],n:7,outT:'10:00',util:350}};
+const EXTRA_NIGHT=120; // lang weekend = weekendprijs + deze extra nacht, tenzij RATES een eigen 'lang'-prijs heeft
 const RATES={
  low:{l:'Laagseizoen (jan–maart)',weekend:910,midweek:910,week:1305},
  mid:{l:'Middenseizoen (apr, jun, sep, nov, dec)',weekend:1035,midweek:1035,week:1395},
  high:{l:'Hoogseizoen (mei, jul, aug, okt)',weekend:1095,midweek:1195,week:1495},
  krokus:{l:'Krokus- en voorjaarsvakantie',weekend:995,midweek:995,week:1395},
  pasen:{l:'Paasvakantie en Nederlandse meivakantie',weekend:1055,midweek:1055,week:1450},
- paasweekend:{l:'Paasweekend / paasweek',weekend:1495,midweek:null,week:1695},
- pinksteren:{l:'Pinksteren (lang weekend)',weekend:1695,midweek:null,week:null},
- lang:{l:'1 mei / 11 november (lang weekend)',weekend:1395,midweek:null,week:null},
- hemelvaart:{l:'Hemelvaart (lang weekend)',weekend:1795,midweek:null,week:null},
+ paasweekend:{l:'Paasweekend / paasweek',weekend:null,lang:1495,midweek:null,week:1695},
+ pinksteren:{l:'Pinksteren',weekend:null,lang:1695,midweek:null,week:null},
+ lang:{l:'1 mei / 11 november',weekend:null,lang:1395,midweek:null,week:null},
+ hemelvaart:{l:'Hemelvaart',weekend:null,lang:1795,midweek:null,week:null},
  herfst:{l:'Herfstvakantie (BE & NL)',weekend:1150,midweek:1250,week:1550},
  kerst:{l:'Kerstperiode',weekend:1795,midweek:1895,week:2495},
- nieuwjaar:{l:'Nieuwjaar (enkel per week)',weekend:null,midweek:null,week:2995}};
+ nieuwjaar:{l:'Nieuwjaar (enkel per week)',weekend:null,lang:null,midweek:null,week:2995}};
 // Volgorde = prioriteit. Datums = nachten (inclusief). Jaarlijks bijwerken.
 const PERIODS=[
  ['nieuwjaar','2026-12-31','2026-12-31'],['nieuwjaar','2027-12-31','2027-12-31'],
@@ -412,10 +403,11 @@ $('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTou
 gallery();
 
 /* price table */
-$('#ptable').innerHTML=LONGWE.map(x=>{const[y,m,d]=x.from.split('-').map(Number),dt=new Date(y,m-1,d);return `<tr><td>Lang weekend: ${esc(x.name)} <small style="color:var(--muted)">(${esc(sfmt(dt))}, ${x.n} nachten)</small></td><td class="n">${eur(x.price)}</td><td class="n">–</td><td class="n">–</td></tr>`}).join('')+Object.values(RATES).filter((r,i)=>!['pinksteren','lang','hemelvaart'].includes(Object.keys(RATES)[i])).map(r=>`<tr><td>${r.l}</td>${['weekend','midweek','week'].map(t=>`<td class="n">${r[t]?eur(r[t]):'–'}</td>`).join('')}</tr>`).join('');
+const langOf=r=>r.lang!==undefined?r.lang:(r.weekend?r.weekend+EXTRA_NIGHT:null);
+$('#ptable').innerHTML=Object.values(RATES).map(r=>`<tr><td>${r.l}</td>${['weekend','lang','midweek','week'].map(t=>{const v=t==='lang'?langOf(r):r[t];return `<td class="n">${v?eur(v):'–'}</td>`}).join('')}</tr>`).join('');
 
 /* availability */
-let busy=[],mode='demo',type='weekend',offset=0,sel=null;
+let busy=[],mode='demo',offset=0,sel=null,opt=null;
 function demoBusy(){const b=[];let d=add(today,(5-today.getDay()+7)%7);
  for(let i=0;i<60;i++){const f=add(d,i*7);
   if(i%3===0||i%5===1)b.push([new Date(f.getFullYear(),f.getMonth(),f.getDate(),16),new Date(f.getFullYear(),f.getMonth(),f.getDate()+2,19)]);
@@ -434,71 +426,61 @@ async function loadBusy(){
   busy=out;mode='live'}catch(e){busy=[];mode='error'}}
 // Nacht van dag d = d 12:00 tot d+1 12:00
 const nightBusy=d=>{const a=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12);return busy.some(([s,e])=>s<b&&e>a)};
-const nightsFor=d=>{if(type==='lang'){const x=d&&lwAt(ymd(d));return x?x.n:0}return TYPES[type].n+(type==='weekend'&&$('#extra').checked?1:0)};
-const nights=()=>nightsFor(sel);
-function stayOk(d,n){if(d<=today||!n)return false;
- if(type==='lang'){if(!lwAt(ymd(d)))return false}else if(d.getDay()!==TYPES[type].dow)return false;
- if(type==='weekend'&&lwOverlap(d,n))return false;for(let i=0;i<n;i++)if(nightBusy(add(d,i)))return false;return true}
-function rate(arr,n){const ns=[];for(let i=0;i<n;i++)ns.push(ymd(add(arr,i)));
- for(const[k,f,t]of PERIODS)if(ns.some(x=>x>=f&&x<=t))return{key:k,...RATES[k]};
- const m=arr.getMonth();const k=[0,1,2].includes(m)?'low':[4,6,7,9].includes(m)?'high':'mid';return{key:k,...RATES[k]}}
+const optsFor=d=>Object.keys(OPTS).filter(k=>OPTS[k].dow.includes(d.getDay()));
+function optOk(d,k){if(d<=today||!OPTS[k].dow.includes(d.getDay()))return false;for(let i=0;i<OPTS[k].n;i++)if(nightBusy(add(d,i)))return false;return true}
+const arrOk=d=>optsFor(d).some(k=>optOk(d,k));
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+function rate(arr,k){const ns=[];for(let i=0;i<OPTS[k].n;i++)ns.push(ymd(add(arr,i)));let r=null;
+ for(const[p,f,t]of PERIODS)if(ns.some(x=>x>=f&&x<=t)){r=RATES[p];break}
+ if(!r){const m=arr.getMonth();r=RATES[[0,1,2].includes(m)?'low':[4,6,7,9].includes(m)?'high':'mid']}
+ return{l:r.l,price:k==='lang'?langOf(r):r[k]}}
 
 function renderCal(){
-const n0=0,base=new Date(today.getFullYear(),today.getMonth()+offset,1);
- const n=nights(),selSet=new Set(),depKey=sel?ymd(add(sel,n)):'';
- if(sel)for(let i=0;i<n;i++)selSet.add(ymd(add(sel,i)));
+ const base=new Date(today.getFullYear(),today.getMonth()+offset,1),depMap={},selSet=new Set();let depKey='';
+ if(sel&&!opt){selSet.add(ymd(sel));for(const k of optsFor(sel))if(optOk(sel,k))depMap[ymd(add(sel,OPTS[k].n))]=k}
+ if(sel&&opt){for(let i=0;i<OPTS[opt].n;i++)selSet.add(ymd(add(sel,i)));depKey=ymd(add(sel,OPTS[opt].n))}
  let html='';
  for(let m=0;m<2;m++){const f=new Date(base.getFullYear(),base.getMonth()+m,1),days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),lead=(f.getDay()+6)%7;
   html+=`<div class="month"><h3>${f.toLocaleDateString('nl-BE',{month:'long',year:'numeric'})}</h3><div class="days">${['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dow">${x}</div>`).join('')}${'<span></span>'.repeat(lead)}`;
-  for(let d=1;d<=days;d++){const dt=new Date(f.getFullYear(),f.getMonth(),d),k=ymd(dt);let c='d',btn=false;
+  for(let d=1;d<=days;d++){const dt=new Date(f.getFullYear(),f.getMonth(),d),k=ymd(dt);let c='d',attr='';
    if(dt<=today)c+=' past';else if(nightBusy(dt))c+=' busy';
-   if(stayOk(dt,nightsFor(dt))){c+=' arr';btn=true}
+   if(depMap[k]){c+=' depo';attr=`data-o="${depMap[k]}" aria-label="Vertrek ${fmt(dt)} (${OPTS[depMap[k]].label})"`}
+   else if(arrOk(dt)){c+=' arr';attr=`data-d="${k}" aria-label="Aankomst ${fmt(dt)}"`}
    if(selSet.has(k))c+=' sel';if(k===depKey)c+=' dep';
-   html+=btn?`<button type="button" class="${c}" data-k="${k}" data-d="${k}" aria-label="Aankomst ${fmt(dt)}">${d}</button>`:`<div class="${c}" data-k="${k}">${d}</div>`}
+   html+=attr?`<button type="button" class="${c}" ${attr}>${d}</button>`:`<div class="${c}">${d}</div>`}
   html+='</div></div>'}
  $('#months').innerHTML=html;
  const a=new Date(base),b=new Date(base.getFullYear(),base.getMonth()+1,1);
  $('#crange').textContent=a.toLocaleDateString('nl-BE',{month:'short'})+' – '+b.toLocaleDateString('nl-BE',{month:'short',year:'numeric'});
  $('#cprev').disabled=offset<=0;$('#cnext').disabled=offset>=CONFIG.MONTHS_AHEAD-2;
- $('#calnote').innerHTML=mode==='demo'?'<p class="note">Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.</p>'
-  :mode==='error'?'<p class="note warn">De beschikbaarheid kon niet geladen worden. Stuur gerust een aanvraag, dan controleren we het voor u.</p>':''}
+ $('#calnote').innerHTML=(mode==='demo'?'<p class="note">Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.</p>'
+  :mode==='error'?'<p class="note warn">De beschikbaarheid kon niet geladen worden. Stuur gerust een aanvraag, dan controleren we het voor u.</p>':'')
+  +`<p class="step">${!sel?'<b>Stap 1:</b> kies uw aankomstdag (omrand in het groen).':!opt?'<b>Stap 2:</b> kies uw vertrekdag (omrand in het oranje), of kies hiernaast.':'<b>Klaar:</b> vul hiernaast uw gegevens in.'}</p>`}
 
 function people(){return(+$('#ad').value||0)+(+$('#ch').value||0)}
-function quote(){if(!sel)return null;const n=nights(),p=Math.max(people(),1);let r=rate(sel,n),t=TYPES[type],rent=r[type],extra=0;
- if(type==='lang'){const x=lwAt(ymd(sel));r={l:x.name+' ('+n+' nachten)'};rent=x.price;t={...t,util:x.util}}else extra=n>t.n?120:0;
- const tax=1.5*p*n;
- return{n,r,t,rent,extra,tax,dep:add(sel,n),total:rent==null?null:rent+195+t.util+extra+tax}}
-function renderSum(){const q=quote();$('#bform').hidden=!q;$('#extra').closest('label').hidden=type!=='weekend';
- if(!q){$('#summary').innerHTML='<p class="empty">Kies eerst een aankomstdag in de kalender.</p>';return}
- const out=q.extra?'maandag 10:00':q.t.out;
- const warn=type==='midweek'&&people()<10?'<p class="note">Midweek met minder dan 10 personen buiten de vakanties: we bezorgen u een prijs op maat.</p>':'';
+function quote(){if(!sel||!opt)return null;const o=OPTS[opt],n=o.n,p=Math.max(people(),1),r=rate(sel,opt),tax=1.5*p*n;
+ return{o,n,r,rent:r.price,tax,dep:add(sel,n),total:r.price==null?null:r.price+195+o.util+tax}}
+function renderSum(){const q=quote();$('#bform').hidden=!q;
+ if(!sel){$('#summary').innerHTML='<p class="empty">Klik in de kalender op een aankomstdag:<br><b>vrijdag</b> voor een weekend, lang weekend of week,<br><b>maandag</b> voor een midweek of week.</p>';return}
+ if(!q){$('#summary').innerHTML=`<p><b>Aankomst:</b> ${esc(sfmt(sel))}, 16:00</p><p style="margin-bottom:8px">Kies hoe lang u blijft:</p>`+optsFor(sel).map(k=>{const o=OPTS[k],ok=optOk(sel,k),dep=add(sel,o.n),pr=rate(sel,k).price;
+   return `<button type="button" class="optbtn" data-o="${k}" ${ok?'':'disabled'}><b>${o.label}</b> <span>${o.n} nachten</span><br><small>tot ${esc(sfmt(dep))}, ${o.outT} · ${ok?(pr?'huur '+eur(pr):'prijs op aanvraag'):'niet beschikbaar'}</small></button>`}).join('');return}
+ const warn=opt==='midweek'&&people()<10?'<p class="note">Midweek met minder dan 10 personen buiten de vakanties: we bezorgen u een prijs op maat.</p>':'';
  $('#summary').innerHTML=`<dl>
-  <dt>Aankomst</dt><dd>${esc(sfmt(sel))}, ${q.t.in.split(' ').pop()}</dd>
-  <dt>Vertrek</dt><dd>${esc(sfmt(q.dep))}, ${out.split(' ').pop()}</dd>
-  <dt>${q.t.label} (${q.n} n.)</dt><dd>${q.rent==null?'op aanvraag':eur(q.rent)}</dd>
+  <dt>Aankomst</dt><dd>${esc(sfmt(sel))}, 16:00</dd>
+  <dt>Vertrek</dt><dd>${esc(sfmt(q.dep))}, ${q.o.outT}</dd>
+  <dt>${q.o.label} (${q.n} n.)</dt><dd>${q.rent==null?'op aanvraag':eur(q.rent)}</dd>
   <dt style="grid-column:1/-1;font-size:13px;margin-top:-4px">${esc(q.r.l)}</dt>
-  <dt>Eindschoonmaak</dt><dd>${eur(195)}</dd><dt>Energie &amp; afval</dt><dd>${eur(q.t.util)}</dd>
-  ${q.extra?`<dt>Extra nacht</dt><dd>${eur(120)}</dd>`:''}
+  <dt>Eindschoonmaak</dt><dd>${eur(195)}</dd><dt>Energie &amp; afval</dt><dd>${eur(q.o.util)}</dd>
   <dt>Toeristentaks (${people()} p.)</dt><dd>${eur(q.tax)}</dd>
   <dt class="tot">Totaal</dt><dd class="tot">${q.total==null?'op aanvraag':eur(q.total)}</dd>
-  <dt>Waarborg*</dt><dd>${eur(750)}</dd></dl>${warn}<p style="font-size:13px;color:var(--muted)">* Waarborg wordt terugbetaald binnen 10 dagen. Indicatieve prijs: de definitieve prijs staat in onze bevestiging.</p>`}
-
-function renderLW(){const el=$('#lwlist');el.hidden=type!=='lang';if(type!=='lang')return;
- const up=LONGWE.filter(x=>x.from>ymd(today));
- el.innerHTML=up.length?up.map(x=>{const[y,m,d]=x.from.split('-').map(Number),dt=new Date(y,m-1,d),ok=stayOk(dt,x.n);
-  return `<button type="button" class="tab" data-lw="${x.from}" ${ok?'':'disabled style="opacity:.5;text-decoration:line-through"'}>${esc(x.name)}<small>${esc(sfmt(dt))} · ${x.n} n. · ${eur(x.price)}</small></button>`}).join('')
-  :'<p class="note">Er zijn momenteel geen lange weekends gepland. Neem gerust contact op.</p>'}
-function render(){renderLW();renderCal();renderSum()}
-$('#lwlist').addEventListener('click',e=>{const b=e.target.closest('[data-lw]');if(!b||b.disabled)return;const[y,m,d]=b.dataset.lw.split('-').map(Number);
- sel=new Date(y,m-1,d);offset=Math.max(0,Math.min(CONFIG.MONTHS_AHEAD-2,(y-today.getFullYear())*12+(m-1)-today.getMonth()));render()});
-document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;sel=null;$('#extra').checked=false;
- document.querySelectorAll('.tab[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-$('#months').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const[y,m,d]=b.dataset.d.split('-').map(Number);sel=new Date(y,m-1,d);render();
- if(innerWidth<960)$('.sum').scrollIntoView({behavior:'smooth',block:'start'})});
-$('#months').addEventListener('mouseover',e=>{const b=e.target.closest('[data-d]');document.querySelectorAll('.d.hov').forEach(x=>x.classList.remove('hov'));if(!b)return;
- const[y,m,d]=b.dataset.d.split('-').map(Number),s=new Date(y,m-1,d);for(let i=1;i<=nightsFor(s);i++){const el=$('[data-k="'+ymd(add(s,i))+'"]');if(el)el.classList.add('hov')}});
+  <dt>Waarborg*</dt><dd>${eur(750)}</dd></dl>${warn}<p style="font-size:13px;color:var(--muted)">* Waarborg wordt terugbetaald binnen 10 dagen. Indicatieve prijs: de definitieve prijs staat in onze bevestiging.</p>
+  <button type="button" class="linkbtn" data-reset>← Andere verblijfsduur kiezen</button>`}
+function render(){renderCal();renderSum()}
+$('#months').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-d]');if(!b)return;
+ if(b.dataset.o)opt=b.dataset.o;else{sel=parse(b.dataset.d);opt=null}
+ render();if(innerWidth<960)$('.sum').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#summary').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-reset]');if(!b||b.disabled)return;opt=b.dataset.o||null;render()});
 $('#cprev').onclick=()=>{offset=Math.max(0,offset-1);renderCal()};$('#cnext').onclick=()=>{offset++;renderCal()};
-$('#extra').onchange=()=>{if(sel&&!stayOk(sel,nights())){$('#extra').checked=false;$('#err').textContent='De extra nacht is niet beschikbaar voor deze data.'}else $('#err').textContent='';render()};
 ['#ad','#ch'].forEach(s=>$(s).addEventListener('input',renderSum));
 
 $('#bform').addEventListener('submit',async e=>{e.preventDefault();const err=$('#err');const q=quote();
@@ -507,12 +489,12 @@ $('#bform').addEventListener('submit',async e=>{e.preventDefault();const err=$('
  if(!/^\S+@\S+\.\S+$/.test($('#em').value)){err.textContent='Vul een geldig e-mailadres in.';$('#em').focus();return}
  if(!$('#ok').checked){err.textContent='Gelieve akkoord te gaan met de huisregels.';return}
  err.textContent='';
- const data={naam:$('#nm').value.trim(),email:$('#em').value.trim(),telefoon:$('#ph').value.trim(),type:q.t.label,aankomst:fmt(sel),vertrek:fmt(q.dep),nachten:q.n,
+ const data={naam:$('#nm').value.trim(),email:$('#em').value.trim(),telefoon:$('#ph').value.trim(),type:q.o.label,aankomst:fmt(sel),vertrek:fmt(q.dep),nachten:q.n,
   volwassenen:+$('#ad').value,kinderen:+$('#ch').value,periode:q.r.l,huurprijs:q.rent??'op aanvraag',totaal_indicatief:q.total??'op aanvraag',bericht:$('#msg').value.trim()};
  const text=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
  let sent=false,uncertain=false;const btn=e.submitter||$('#bform button[type=submit]');
  if(CONFIG.FORM_ENDPOINT){btn.disabled=true;btn.textContent='Bezig met versturen…';
-  const payload={...data,aankomst_iso:ymd(sel),vertrek_iso:ymd(q.dep),in_tijd:'16:00',uit_tijd:q.extra?'10:00':q.t.out.split(' ').pop(),website:$('#hp').value};
+  const payload={...data,aankomst_iso:ymd(sel),vertrek_iso:ymd(q.dep),in_tijd:'16:00',uit_tijd:q.o.outT,website:$('#hp').value};
   try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();sent=r.ok&&j.ok===true;if(!sent&&j.error){btn.disabled=false;btn.textContent='Boekingsaanvraag versturen';err.textContent=j.error;return}}
   catch(x){uncertain=true}}
  const mail='mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Boekingsaanvraag '+data.type+' '+data.aankomst)+'&body='+encodeURIComponent(text);

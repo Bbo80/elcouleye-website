@@ -6,7 +6,7 @@ A single `index.html` (HTML, CSS and JavaScript only). There is no build step an
 
 ## Features
 - Single-page site: the house, layout, photos, prices, surroundings, FAQ, contact
-- Booking module with four stay types (weekend, midweek, week, long weekend)
+- Booking module: guests click a free arrival day (Friday or Monday), then a departure day. Friday: weekend (→ Sun 19:00), long weekend (→ Mon 10:00) or week (→ Fri). Monday: midweek (→ Fri) or week (→ Mon)
 - Live availability from Google Calendar (free/busy only, guest details stay private)
 - Automatic price calculation: season/holiday rate, cleaning, energy, tourist tax, deposit
 - Booking request sent straight from the website: e-mail to info@elcouleye.be + yellow "Aanvraag website" event in Google Calendar (via `apps-script/Code.gs`)
@@ -22,7 +22,8 @@ All settings are at the bottom of `index.html`, in the `<script>`:
 | `CONFIG.FORM_ENDPOINT` | URL of the Google Apps Script web app (empty = opens the visitor's e-mail app) |
 | `RATES` | Prices per season / holiday |
 | `PERIODS` | Holiday dates that set the price (update every year) |
-| `LONGWE` | Long weekends: arrival day, number of nights, price |
+| `OPTS` | Stay options: arrival weekday(s), nights, departure time, energy cost |
+| `EXTRA_NIGHT` | Long weekend price = weekend price + this, unless `RATES` gives its own `lang` price |
 | `PHOTOS` | Gallery photos: file name, category, caption |
 
 1. Google Calendar → Settings → "Access permissions for events" → Make available to public → **"See only free/busy (hide details)"**.
