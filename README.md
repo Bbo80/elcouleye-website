@@ -67,6 +67,11 @@ Extra tellers zonder cookies: bij een actie vraagt de site een leeg bestand op u
 | `kalender-aankomst.html` | aankomstdag gekozen in de kalender (1× per bezoek) |
 | `verblijf-weekend/lang/midweek/week.html` | verblijfsduur gekozen |
 | `aanvraag-verstuurd.html` | boekingsaanvraag automatisch verstuurd |
+| `vraag-verstuurd.html` | vraag via het contactformulier verstuurd |
 | `aanvraag-via-mail.html` | aanvraag via de e-mailknop (automatisch versturen lukte niet) |
 
 Uitzetten: `STATS:''` in `CONFIG`.
+
+## Contactformulier
+Het formulier "Stel uw vraag" bij Contact gebruikt hetzelfde Apps Script (`soort: 'contact'`): enkel een e-mail naar info@elcouleye.be (antwoorden gaat naar de vraagsteller), geen agenda-afspraak. Alleen het e-mailadres wordt gecontroleerd.
+Na een wijziging aan `Code.gs`: **Implementeren → Implementaties beheren → bewerken → Nieuwe versie**, zodat de URL dezelfde blijft.

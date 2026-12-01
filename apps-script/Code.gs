@@ -21,6 +21,12 @@ function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.website) return out_({ ok: true });            // honeypot: robots vullen dit veld in
+    if (d.soort === 'contact') {                          // vraag via het contactformulier: enkel e-mail
+      if (!/^\S+@\S+\.\S+$/.test(String(d.email || ''))) return out_({ ok: false, error: 'Ongeldig e-mailadres' });
+      if (!rateOk_()) return out_({ ok: false, error: 'Te veel aanvragen, probeer later opnieuw.' });
+      sendQuestion_(d);
+      return out_({ ok: true });
+    }
     const err = validate_(d);
     if (err) return out_({ ok: false, error: err });
     if (!rateOk_()) return out_({ ok: false, error: 'Te veel aanvragen, probeer later opnieuw.' });
@@ -81,6 +87,20 @@ function sendMail_(d) {
     body: 'Nieuwe boekingsaanvraag via de website\n\n' + text_(d) + '\n\nAntwoord op deze e-mail om de gast te contacteren.',
     htmlBody: `<p>Nieuwe boekingsaanvraag via de website:</p><table style="font:14px Arial,sans-serif;border-collapse:collapse">${rows}</table>
       <p style="font:13px Arial,sans-serif;color:#56655c">Antwoord op deze e-mail om de gast rechtstreeks te contacteren. De aanvraag staat ook in uw Google Agenda (geel).</p>`
+  });
+}
+
+function sendQuestion_(d) {
+  const v = k => String(d[k] == null ? '' : d[k]);
+  const rows = [['Naam', v('naam')], ['E-mail', v('email')], ['Telefoon', v('telefoon')], ['Taal website', v('taal')]];
+  MailApp.sendEmail({
+    to: SETTINGS.TO,
+    replyTo: v('email'),
+    name: 'Website El Couleye',
+    subject: 'Vraag via website – ' + (v('naam') || v('email')),
+    body: rows.map(r => r[0] + ': ' + r[1]).join('\n') + '\n\nVraag:\n' + v('bericht'),
+    htmlBody: '<table style="font:14px Arial,sans-serif">' + rows.map(r => `<tr><td style="padding:4px 12px 4px 0;color:#56655c">${r[0]}</td><td><b>${esc_(r[1])}</b></td></tr>`).join('') +
+      '</table><p style="font:14px Arial,sans-serif;white-space:pre-wrap">' + esc_(v('bericht')) + '</p><p style="font:13px Arial,sans-serif;color:#56655c">Antwoord op deze e-mail om rechtstreeks te reageren.</p>'
   });
 }
 

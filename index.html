@@ -164,6 +164,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pl li span{display:block;font-size:14px;color:var(--muted)}.pl li a{text-decoration-color:var(--line);text-underline-offset:3px}.pl li a:hover{text-decoration-color:currentColor}
 .pl em{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;background:var(--moss);border-radius:999px;padding:2px 10px;margin-top:2px}
 .also{margin:22px 0 10px;font-weight:600}
+.qform{color:var(--ink)}.qform h3{margin-bottom:4px}.dark .qform p{color:var(--ink)}.dark .qform .err{color:var(--busyink)}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0 6px}
 .score{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--moss);color:var(--ink)}
 .score:hover{border-color:var(--fir2)}
@@ -350,9 +351,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="band dark photo" id="contact" style="--ph:url('https://www.elcouleye.be/gallery_gen/6700b902a6d6b38bcc82edc8de5f2e49.jpg')"><div class="wrap cols">
  <div><h2>Contact</h2><p class="lead">Vragen over de woning of een verblijf op maat? Bel of mail ons gerust.</p>
   <p><b>Telefoon:</b> <a href="tel:+32474829496">+32 474 82 94 96</a><br><b>E-mail:</b> <a href="mailto:info@elcouleye.be">info@elcouleye.be</a><br><b>Adres:</b> El Couleye 25, 6941 Heyd (Durbuy)</p>
-  <div class="cta"><a class="btn" href="#boeken">Beschikbaarheid bekijken</a><a class="btn ghost" href="https://maps.google.com/?q=El+Couleye+25,+6941+Durbuy" target="_blank" rel="noopener">Route in Google Maps</a></div></div>
- <div><h3>Aankomst en vertrek</h3><table><tbody>
+  <div class="cta"><a class="btn" href="#boeken">Beschikbaarheid bekijken</a><a class="btn ghost" href="https://maps.google.com/?q=El+Couleye+25,+6941+Durbuy" target="_blank" rel="noopener">Route in Google Maps</a></div>
+  <h3 style="margin-top:28px">Aankomst en vertrek</h3><table><tbody>
   <tr><td>Weekend</td><td class="n">vr 16:00 → zo 19:00</td></tr><tr><td>Lang weekend</td><td class="n">vr 16:00 → ma 10:00</td></tr><tr><td>Midweek</td><td class="n">ma 16:00 → vr 10:00</td></tr>  <tr><td>Week</td><td class="n">ma/vr 16:00 → ma/vr 10:00</td></tr></tbody></table></div>
+ <div class="card qform"><h3>Stel uw vraag</h3>
+  <form id="qform" novalidate>
+   <label for="qnm">Naam</label><input id="qnm" autocomplete="name">
+   <label for="qem">E-mail</label><input id="qem" type="email" autocomplete="email" required>
+   <label for="qph">Telefoon <span style="font-weight:400">(optioneel)</span></label><input id="qph" type="tel" autocomplete="tel">
+   <label for="qmsg">Uw vraag</label><textarea id="qmsg" rows="5" placeholder="Waarover gaat uw vraag?"></textarea>
+   <div style="position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="qhp">Laat dit veld leeg</label><input id="qhp" tabindex="-1" autocomplete="off"></div>
+   <p class="err" id="qerr"></p>
+   <button class="btn" type="submit" style="width:100%;justify-content:center">Vraag versturen</button>
+  </form>
+  <div id="qdone" hidden></div>
+ </div>
 </div></section>
 <footer><div class="wrap"><span>© 2026 Vakantiewoning El Couleye · Heyd (Durbuy)</span><span><span>Ook te vinden op:</span> <a href="https://www.booking.com/hotel/be/vakantiewoning-el-couleye.html" target="_blank" rel="noopener">Booking.com</a> · <a href="https://www.natuurhuisje.be/vakantiehuisje/38228" target="_blank" rel="noopener">Natuurhuisje</a> · <a href="https://www.micazu.com/vacation-rentals/belgium/ardennes/durbuy/holiday-rental-el-couleye-29598" target="_blank" rel="noopener">Micazu</a> · <a href="https://www.vakantiewoningen-in-belgie.be/woning/vakantiewoning-el-couleye-mopnxhl6" target="_blank" rel="noopener">Vakantiewoningen in België</a></span><span><a href="https://www.facebook.com/elcouleye/" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:info@elcouleye.be">info@elcouleye.be</a></span></div></footer>
 
@@ -551,6 +564,7 @@ const TR={"Hoofdmenu":["Menu principal","Main menu","Hauptmenü"],
 "Hoe verloopt de betaling?":["Comment se passe le paiement ?","How does payment work?","Wie erfolgt die Zahlung?"],
 "Na uw aanvraag ontvangt u een bevestiging met de betalingsvoorwaarden (voorschot 40% totale huurprijs), huurvoorwaarden en een huurcontract. Uw boeking is pas definitief na ondertekening huurcontract en ontvangst van het voorschot.":["Après votre demande, vous recevez une confirmation avec les conditions de paiement (acompte de 40 % du prix total de location), les conditions de location et un contrat de location. Votre réservation n’est définitive qu’après signature du contrat et réception de l’acompte.","After your request you will receive a confirmation with the payment terms (40% deposit of the total rental price), the rental conditions and a rental contract. Your booking is only final once the contract is signed and the deposit has been received.","Nach Ihrer Anfrage erhalten Sie eine Bestätigung mit den Zahlungsbedingungen (Anzahlung 40 % des Gesamtmietpreises), den Mietbedingungen und einem Mietvertrag. Ihre Buchung ist erst nach Unterzeichnung des Mietvertrags und Eingang der Anzahlung verbindlich."],
 "9,5":["9,5","9.5","9,5"],"9,3":["9,3","9.3","9,3"],"4,8":["4,8","4.8","4,8"],"27 reviews":["27 avis","27 reviews","27 Bewertungen"],"15 reviews":["15 avis","15 reviews","15 Bewertungen"],"36 reviews":["36 avis","36 reviews","36 Bewertungen"],"Stand november 2026":["Situation en novembre 2026","As of November 2026","Stand November 2026"],
+"Stel uw vraag":["Posez votre question","Ask us a question","Stellen Sie Ihre Frage"],"Uw vraag":["Votre question","Your question","Ihre Frage"],"Waarover gaat uw vraag?":["Quelle est votre question ?","What is your question about?","Worum geht es bei Ihrer Frage?"],"Vraag versturen":["Envoyer la question","Send question","Frage senden"],"Bedankt! Uw vraag is verstuurd. We antwoorden zo snel mogelijk op {0}.":["Merci ! Votre question a été envoyée. Nous vous répondrons dès que possible à {0}.","Thank you! Your question has been sent. We will reply to {0} as soon as possible.","Vielen Dank! Ihre Frage wurde gesendet. Wir antworten so schnell wie möglich an {0}."],"Versturen lukte niet. Mail ons gerust rechtstreeks op {0}.":["L’envoi n’a pas fonctionné. N’hésitez pas à nous écrire directement à {0}.","Sending did not work. Feel free to email us directly at {0}.","Das Senden hat nicht funktioniert. Schreiben Sie uns gerne direkt an {0}."],
 "Ook te vinden op:":["Également sur :","Also listed on:","Auch zu finden auf:"],
 "Wat zeggen onze gasten?":["Ce que disent nos hôtes","What our guests say","Was unsere Gäste sagen"],
 "Lees de ervaringen van eerdere gasten, of laat zelf een review achter na uw verblijf.":["Lisez les avis de nos hôtes précédents, ou laissez vous-même un avis après votre séjour.","Read reviews from previous guests, or leave your own after your stay.","Lesen Sie die Erfahrungen früherer Gäste oder hinterlassen Sie nach Ihrem Aufenthalt selbst eine Bewertung."],
@@ -837,6 +851,16 @@ $('#bform').addEventListener('submit',async e=>{e.preventDefault();const err=$('
    <div class="cta"><a class="btn" href="${mail}">${t('E-mail openen')}</a><button class="btn ghost" type="button" id="cp">${t('Tekst kopiëren')}</button></div>`;
  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent=t('Gekopieerd')}catch(x){cp.textContent=t('Kopiëren lukte niet')}}});
 
+$('#qform').addEventListener('submit',async e=>{e.preventDefault();const err=$('#qerr'),btn=$('#qform button[type=submit]'),em=$('#qem').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent=t('Vul een geldig e-mailadres in.');$('#qem').focus();return}
+ err.textContent='';btn.disabled=true;btn.textContent=t('Bezig met versturen…');
+ const data={soort:'contact',naam:$('#qnm').value.trim(),email:em,telefoon:$('#qph').value.trim(),bericht:$('#qmsg').value.trim(),taal:LANGS.find(x=>x[0]===lang)[1],website:$('#qhp').value};
+ let ok=false;if(CONFIG.FORM_ENDPOINT){try{const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',body:JSON.stringify(data)});const j=await r.json();ok=r.ok&&j.ok===true}catch(x){}}
+ if(ok)track('vraag-verstuurd');
+ const mail='mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Vraag via website')+'&body='+encodeURIComponent(data.bericht+'\n\n'+(data.naam||'')+'\n'+data.telefoon);
+ $('#qform').hidden=true;const dn=$('#qdone');dn.hidden=false;
+ dn.innerHTML=ok?`<p class="note">${t('Bedankt! Uw vraag is verstuurd. We antwoorden zo snel mogelijk op {0}.',esc(em))}</p>`
+  :`<p class="note">${t('Versturen lukte niet. Mail ons gerust rechtstreeks op {0}.','<b>'+CONFIG.EMAIL+'</b>')}</p><div class="cta"><a class="btn" href="${mail}">${t('E-mail openen')}</a></div>`});
 render();loadBusy().then(render);
 }
 </script>
