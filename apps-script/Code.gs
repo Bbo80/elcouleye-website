@@ -14,7 +14,8 @@ const SETTINGS = {
                        // true  = data tonen meteen als bezet zodra er een aanvraag is
   COLOR_ID: '5',       // 5 = geel in Google Agenda, zodat aanvragen opvallen
   TZ: 'Europe/Brussels',
-  MAX_PER_HOUR: 20     // eenvoudige bescherming tegen spam
+  MAX_PER_HOUR: 20,    // eenvoudige bescherming tegen spam
+  SEND_COPY: true      // true = de klant krijgt een kopie van zijn aanvraag/vraag als bevestiging
 };
 
 function doPost(e) {
@@ -79,6 +80,7 @@ function text_(d) {
 
 function sendMail_(d) {
   const rows = FIELDS.map(([k, l]) => `<tr><td style="padding:4px 12px 4px 0;color:#56655c">${l}</td><td style="padding:4px 0"><b>${esc_(fmtVal_(k, d[k])).replace(/\n/g, '<br>')}</b></td></tr>`).join('');
+  sendCopy_(d, 'booking', text_(d), `<table style="font:14px Arial,sans-serif;border-collapse:collapse">${rows}</table>`);
   MailApp.sendEmail({
     to: SETTINGS.TO,
     replyTo: String(d.email),
@@ -93,6 +95,9 @@ function sendMail_(d) {
 function sendQuestion_(d) {
   const v = k => String(d[k] == null ? '' : d[k]);
   const rows = [['Naam', v('naam')], ['E-mail', v('email')], ['Telefoon', v('telefoon')], ['Taal website', v('taal')]];
+  const table = '<table style="font:14px Arial,sans-serif">' + rows.map(r => `<tr><td style="padding:4px 12px 4px 0;color:#56655c">${r[0]}</td><td><b>${esc_(r[1])}</b></td></tr>`).join('') + '</table>';
+  sendCopy_(d, 'contact', rows.map(r => r[0] + ': ' + r[1]).join('\n') + '\n\nVraag:\n' + v('bericht'),
+    table + '<p style="font:14px Arial,sans-serif;white-space:pre-wrap">' + esc_(v('bericht')) + '</p>');
   MailApp.sendEmail({
     to: SETTINGS.TO,
     replyTo: v('email'),
@@ -102,6 +107,38 @@ function sendQuestion_(d) {
     htmlBody: '<table style="font:14px Arial,sans-serif">' + rows.map(r => `<tr><td style="padding:4px 12px 4px 0;color:#56655c">${r[0]}</td><td><b>${esc_(r[1])}</b></td></tr>`).join('') +
       '</table><p style="font:14px Arial,sans-serif;white-space:pre-wrap">' + esc_(v('bericht')) + '</p><p style="font:13px Arial,sans-serif;color:#56655c">Antwoord op deze e-mail om rechtstreeks te reageren.</p>'
   });
+}
+
+/* ---------- kopie voor de klant ---------- */
+const COPY = {
+  nl: { booking: ['Kopie van uw boekingsaanvraag – El Couleye', 'Bedankt voor uw boekingsaanvraag bij vakantiewoning El Couleye. We bezorgen u binnen 24 uur een antwoord. Hieronder vindt u een kopie van uw aanvraag.'],
+        contact: ['Kopie van uw vraag – El Couleye', 'Bedankt voor uw vraag aan vakantiewoning El Couleye. We antwoorden zo snel mogelijk. Hieronder vindt u een kopie van uw vraag.'],
+        note: 'Dit is een automatische bevestiging. Wilt u iets aanvullen? Antwoord gewoon op deze e-mail.', bye: 'Vriendelijke groeten,' },
+  fr: { booking: ['Copie de votre demande de réservation – El Couleye', 'Merci pour votre demande de réservation au gîte El Couleye. Nous vous répondrons dans les 24 heures. Vous trouverez ci-dessous une copie de votre demande.'],
+        contact: ['Copie de votre question – El Couleye', 'Merci pour votre question au gîte El Couleye. Nous vous répondrons dès que possible. Vous trouverez ci-dessous une copie de votre question.'],
+        note: 'Ceci est une confirmation automatique. Vous souhaitez ajouter quelque chose ? Répondez simplement à cet e-mail.', bye: 'Bien cordialement,' },
+  en: { booking: ['Copy of your booking request – El Couleye', 'Thank you for your booking request for the El Couleye holiday home. We will reply within 24 hours. Below is a copy of your request.'],
+        contact: ['Copy of your question – El Couleye', 'Thank you for your question to the El Couleye holiday home. We will reply as soon as possible. Below is a copy of your question.'],
+        note: 'This is an automatic confirmation. Anything to add? Simply reply to this email.', bye: 'Kind regards,' },
+  de: { booking: ['Kopie Ihrer Buchungsanfrage – El Couleye', 'Vielen Dank für Ihre Buchungsanfrage für das Ferienhaus El Couleye. Wir antworten Ihnen innerhalb von 24 Stunden. Unten finden Sie eine Kopie Ihrer Anfrage.'],
+        contact: ['Kopie Ihrer Frage – El Couleye', 'Vielen Dank für Ihre Frage an das Ferienhaus El Couleye. Wir antworten so schnell wie möglich. Unten finden Sie eine Kopie Ihrer Frage.'],
+        note: 'Dies ist eine automatische Bestätigung. Möchten Sie etwas ergänzen? Antworten Sie einfach auf diese E-Mail.', bye: 'Mit freundlichen Grüßen,' }
+};
+const LANG_CODE = { 'Nederlands': 'nl', 'Français': 'fr', 'English': 'en', 'Deutsch': 'de' };
+
+function sendCopy_(d, kind, text, html) {
+  if (!SETTINGS.SEND_COPY) return;
+  try {
+    const c = COPY[LANG_CODE[String(d.taal)] || 'nl'], sign = 'El Couleye – Heyd (Durbuy)\n+32 474 82 94 96 · ' + SETTINGS.TO;
+    MailApp.sendEmail({
+      to: String(d.email),
+      replyTo: SETTINGS.TO,
+      name: 'El Couleye',
+      subject: c[kind][0],
+      body: c[kind][1] + '\n\n' + text + '\n\n' + c.note + '\n\n' + c.bye + '\n' + sign,
+      htmlBody: `<p style="font:14px Arial,sans-serif">${esc_(c[kind][1])}</p>${html}<p style="font:13px Arial,sans-serif;color:#56655c">${esc_(c.note)}</p><p style="font:14px Arial,sans-serif">${esc_(c.bye)}<br>${esc_(sign).replace(/\n/g, '<br>')}</p>`
+    });
+  } catch (x) { console.error('Kopie naar klant mislukt', x); } // de aanvraag zelf gaat altijd door
 }
 
 function addEvent_(d) {

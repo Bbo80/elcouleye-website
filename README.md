@@ -75,3 +75,6 @@ Uitzetten: `STATS:''` in `CONFIG`.
 ## Contactformulier
 Het formulier "Stel uw vraag" bij Contact gebruikt hetzelfde Apps Script (`soort: 'contact'`): enkel een e-mail naar info@elcouleye.be (antwoorden gaat naar de vraagsteller), geen agenda-afspraak. Alleen het e-mailadres wordt gecontroleerd.
 Na een wijziging aan `Code.gs`: **Implementeren → Implementaties beheren → bewerken → Nieuwe versie**, zodat de URL dezelfde blijft.
+
+## Kopie voor de klant
+Bij elke boekingsaanvraag en elke vraag krijgt de klant automatisch een kopie van de mail die naar info@elcouleye.be gaat, met een korte inleiding in de taal die hij op de website gebruikte (NL/FR/EN/DE). Antwoorden op die kopie komt bij info@elcouleye.be terecht. Uitzetten: `SEND_COPY: false` in `Code.gs`.
