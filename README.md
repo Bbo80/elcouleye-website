@@ -82,5 +82,6 @@ Bij elke boekingsaanvraag en elke vraag krijgt de klant automatisch een kopie va
 ## Vertalingen controleren
 `tools/check_vertalingen.py` controleert of **elke** Nederlandse tekst op de site (pagina, veelgestelde vragen, fotobijschriften, kalender, formulieren, tarieven) een Franse, Engelse en Duitse vertaling heeft in `TR`.
 - Uitvoeren: `python3 tools/check_vertalingen.py` — toont welke zin(nen) nog geen vertaling hebben, of "OK".
+- Automatisch: bij elke wijziging aan `index.html` op GitHub draait de controle (tabblad **Actions**, "Vertalingen controleren"). Ontbreekt er een vertaling, dan kleurt ze rood, stuurt GitHub u een e-mail, en toont de melding welke zin(nen) het zijn.
 
 Nieuwe vraag bij Veelgestelde vragen? Voeg de vraag en het antwoord in het Nederlands toe in de HTML **en** als sleutel in `TR` met de drie vertalingen (of vraag het aan Claude).
