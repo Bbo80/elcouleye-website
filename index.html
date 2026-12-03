@@ -173,6 +173,11 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .stand{font-size:13px;color:var(--muted);margin:0 0 14px}
 footer a{color:inherit}
 details{border-top:1px solid var(--line);padding:14px 0}details summary{cursor:pointer;font-weight:600;min-height:28px}
+.rfl{font:600 15px Figtree,system-ui,sans-serif;margin:16px 0 8px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.room b{display:block}.room .m2{font-size:13px;color:var(--muted)}
+.room ul{margin:6px 0 0;padding-left:1.1em;font-size:14px;color:var(--muted)}.room li{margin:2px 0}
 details p{margin:.6em 0 0;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.tags li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 .dark{background:var(--fir);color:#eef4ef}.dark .lead,.dark p{color:#c9d8cd}.dark a{color:#fff}
@@ -331,6 +336,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band"><div class="wrap cols">
  <div><h2>Veelgestelde vragen</h2>
+  <details><summary>Kamerindeling</summary><p>8 slaapkamers in totaal: 7 slaapkamers met tweepersoonsbed en 1 slaapkamer met stapelbed (3 personen).</p><h4 class="rfl">Bovenverdieping</h4><div class="rooms"><div class="room"><b>Slaapkamer 1 – Comfortsuite</b><span class="m2">13 m² slaapkamer + 10 m² badkamer</span><ul><li>Privébadkamer: lavabo, douche, bubbelbad (whirlpool/massage)</li><li>Tweepersoonsbed (matras 180 cm)</li><li>1 donsdeken (180 cm)</li><li>2 hoofdkussens</li></ul></div><div class="room"><b>Slaapkamer 2</b><span class="m2">12,5 m²</span><ul><li>Privébadkamer: lavabo, douche</li><li>Tweepersoonsbed (matras 180 cm)</li><li>1 donsdeken (180 cm)</li><li>2 hoofdkussens</li></ul></div><div class="room"><b>Slaapkamer 3</b><span class="m2">12,5 m²</span><ul><li>Privébadkamer: lavabo, douche</li><li>Tweepersoonsbed (matras 180 cm)</li><li>1 donsdeken (180 cm)</li><li>2 hoofdkussens</li></ul></div><div class="room"><b>Slaapkamer 4</b><span class="m2">12,5 m²</span><ul><li>Badkamer (lavabo/douche) tegenover de slaapkamer</li><li>Tweepersoonsbed (2 matrassen van 90 cm)</li><li>1 donsdeken (180 cm)</li><li>2 hoofdkussens</li></ul></div><div class="room"><b>Slaapkamer 5</b><span class="m2">12,6 m²</span><ul><li>Badkamer (lavabo/douche) tegenover de slaapkamer</li><li>Tweepersoonsbed (matras 180 cm)</li><li>1 donsdeken (180 cm)</li><li>2 hoofdkussens</li></ul></div><div class="room"><b>Slaapkamer 6 – Kinderkamer</b><span class="m2">8,2 m²</span><ul><li>Badkamer (lavabo/douche) naast de slaapkamer</li><li>Stapelbed met uitschuifbed (3 personen)</li><li>2 matrassen van 90 cm + 1 matras van 80 cm</li><li>3 donsdekens (90 cm)</li><li>3 hoofdkussens</li></ul></div></div><h4 class="rfl">Kelderverdieping (-1)</h4><div class="rooms"><div class="room"><b>Slaapkamer 7</b><span class="m2">12,1 m²</span><ul><li>Privébadkamer: lavabo, douche</li><li>Tweepersoonsbed (matras 160 cm)</li><li>1 donsdeken (160 cm)</li><li>2 hoofdkussens</li></ul></div><div class="room"><b>Slaapkamer 8</b><span class="m2">12,1 m²</span><ul><li>Privébadkamer: lavabo, douche</li><li>Tweepersoonsbed (matras 160 cm)</li><li>1 donsdeken (160 cm)</li><li>2 hoofdkussens</li></ul></div></div></details>
   <details><summary>Zijn de bedden opgemaakt bij aankomst?</summary><p>Dat is mogelijk tegen betaling: vermeld het in uw boekingsaanvraag, dan zijn de bedden opgemaakt wanneer u aankomt. Wij sturen u een prijsopgave hiervoor.</p></details>
   <details><summary>Mogen huisdieren mee?</summary><p>Nee, huisdieren zijn in principe niet toegelaten, tenzij in overleg met de eigenaar (kleine hond).</p></details>
   <details><summary>Mag er gerookt worden?</summary><p>Binnen niet: er hangt rookdetectie. Buiten op het terras of in de tuin mag u wel roken.</p></details>
@@ -709,7 +715,38 @@ const TR={"Hoofdmenu":["Menu principal","Main menu","Hauptmenü"],
 ": vrijdag 16:00 tot zondag 19:00.":[" : du vendredi 16h00 au dimanche 19h00.",": Friday 16:00 to Sunday 19:00.",": Freitag 16:00 bis Sonntag 19:00."],
 ": vrijdag 16:00 tot maandag 10:00.":[" : du vendredi 16h00 au lundi 10h00.",": Friday 16:00 to Monday 10:00.",": Freitag 16:00 bis Montag 10:00."],
 ": maandag 16:00 tot vrijdag 10:00.":[" : du lundi 16h00 au vendredi 10h00.",": Monday 16:00 to Friday 10:00.",": Montag 16:00 bis Freitag 10:00."],
-": vrijdag tot vrijdag of maandag tot maandag, 16:00 tot 10:00. Een midweek buiten de vakanties met minder dan 10 personen of minder dan 4 nachten: prijs op aanvraag.":[" : du vendredi au vendredi ou du lundi au lundi, de 16h00 à 10h00. Midweek hors vacances scolaires avec moins de 10 personnes ou moins de 4 nuits : prix sur demande.",": Friday to Friday or Monday to Monday, 16:00 to 10:00. Midweek outside school holidays with fewer than 10 guests or fewer than 4 nights: price on request.",": Freitag bis Freitag oder Montag bis Montag, 16:00 bis 10:00. Midweek außerhalb der Ferien mit weniger als 10 Personen oder weniger als 4 Nächten: Preis auf Anfrage."]};
+": vrijdag tot vrijdag of maandag tot maandag, 16:00 tot 10:00. Een midweek buiten de vakanties met minder dan 10 personen of minder dan 4 nachten: prijs op aanvraag.":[" : du vendredi au vendredi ou du lundi au lundi, de 16h00 à 10h00. Midweek hors vacances scolaires avec moins de 10 personnes ou moins de 4 nuits : prix sur demande.",": Friday to Friday or Monday to Monday, 16:00 to 10:00. Midweek outside school holidays with fewer than 10 guests or fewer than 4 nights: price on request.",": Freitag bis Freitag oder Montag bis Montag, 16:00 bis 10:00. Midweek außerhalb der Ferien mit weniger als 10 Personen oder weniger als 4 Nächten: Preis auf Anfrage."],
+"Kamerindeling":["Répartition des chambres","Room layout","Zimmeraufteilung"],
+"8 slaapkamers in totaal: 7 slaapkamers met tweepersoonsbed en 1 slaapkamer met stapelbed (3 personen).":["8 chambres au total : 7 chambres avec lit double et 1 chambre avec lits superposés (3 personnes).","8 bedrooms in total: 7 bedrooms with a double bed and 1 bedroom with bunk beds (3 people).","Insgesamt 8 Schlafzimmer: 7 Schlafzimmer mit Doppelbett und 1 Schlafzimmer mit Etagenbett (3 Personen)."],
+"Bovenverdieping":["Étage","First floor","Obergeschoss"],
+"Kelderverdieping (-1)":["Sous-sol (-1)","Lower ground floor (-1)","Untergeschoss (-1)"],
+"Slaapkamer 1 – Comfortsuite":["Chambre 1 – Suite confort","Bedroom 1 – Comfort suite","Schlafzimmer 1 – Komfortsuite"],
+"Slaapkamer 6 – Kinderkamer":["Chambre 6 – Chambre d’enfants","Bedroom 6 – Children’s room","Schlafzimmer 6 – Kinderzimmer"],
+"13 m² slaapkamer + 10 m² badkamer":["Chambre 13 m² + salle de bains 10 m²","13 m² bedroom + 10 m² bathroom","13 m² Schlafzimmer + 10 m² Bad"],
+"12,5 m²":["12,5 m²","12.5 m²","12,5 m²"],
+"12,6 m²":["12,6 m²","12.6 m²","12,6 m²"],
+"8,2 m²":["8,2 m²","8.2 m²","8,2 m²"],
+"12,1 m²":["12,1 m²","12.1 m²","12,1 m²"],
+"Privébadkamer: lavabo, douche, bubbelbad (whirlpool/massage)":["Salle de bains privée : lavabo, douche, bain à bulles (whirlpool/massage)","Private bathroom: washbasin, shower, whirlpool/massage bath","Eigenes Bad: Waschbecken, Dusche, Whirlpool-/Massagewanne"],
+"Privébadkamer: lavabo, douche":["Salle de bains privée : lavabo, douche","Private bathroom: washbasin, shower","Eigenes Bad: Waschbecken, Dusche"],
+"Badkamer (lavabo/douche) tegenover de slaapkamer":["Salle de bains (lavabo/douche) en face de la chambre","Bathroom (washbasin/shower) opposite the bedroom","Bad (Waschbecken/Dusche) gegenüber dem Schlafzimmer"],
+"Badkamer (lavabo/douche) naast de slaapkamer":["Salle de bains (lavabo/douche) à côté de la chambre","Bathroom (washbasin/shower) next to the bedroom","Bad (Waschbecken/Dusche) neben dem Schlafzimmer"],
+"Tweepersoonsbed (matras 180 cm)":["Lit double (matelas 180 cm)","Double bed (180 cm mattress)","Doppelbett (Matratze 180 cm)"],
+"Tweepersoonsbed (matras 160 cm)":["Lit double (matelas 160 cm)","Double bed (160 cm mattress)","Doppelbett (Matratze 160 cm)"],
+"Tweepersoonsbed (2 matrassen van 90 cm)":["Lit double (2 matelas de 90 cm)","Double bed (2 × 90 cm mattresses)","Doppelbett (2 Matratzen à 90 cm)"],
+"Stapelbed met uitschuifbed (3 personen)":["Lits superposés avec lit gigogne (3 personnes)","Bunk bed with pull-out bed (3 people)","Etagenbett mit Ausziehbett (3 Personen)"],
+"2 matrassen van 90 cm + 1 matras van 80 cm":["2 matelas de 90 cm + 1 matelas de 80 cm","2 × 90 cm mattresses + 1 × 80 cm mattress","2 Matratzen à 90 cm + 1 Matratze à 80 cm"],
+"1 donsdeken (180 cm)":["1 couette en duvet (180 cm)","1 down duvet (180 cm)","1 Daunendecke (180 cm)"],
+"1 donsdeken (160 cm)":["1 couette en duvet (160 cm)","1 down duvet (160 cm)","1 Daunendecke (160 cm)"],
+"3 donsdekens (90 cm)":["3 couettes en duvet (90 cm)","3 down duvets (90 cm)","3 Daunendecken (90 cm)"],
+"2 hoofdkussens":["2 oreillers","2 pillows","2 Kopfkissen"],
+"3 hoofdkussens":["3 oreillers","3 pillows","3 Kopfkissen"],
+"Slaapkamer 2":["Chambre 2","Bedroom 2","Schlafzimmer 2"],
+"Slaapkamer 3":["Chambre 3","Bedroom 3","Schlafzimmer 3"],
+"Slaapkamer 4":["Chambre 4","Bedroom 4","Schlafzimmer 4"],
+"Slaapkamer 5":["Chambre 5","Bedroom 5","Schlafzimmer 5"],
+"Slaapkamer 7":["Chambre 7","Bedroom 7","Schlafzimmer 7"],
+"Slaapkamer 8":["Chambre 8","Bedroom 8","Schlafzimmer 8"]};
 const LANGS=[['nl','Nederlands'],['fr','Français'],['en','English'],['de','Deutsch']],LI={fr:0,en:1,de:2},LOC={nl:'nl-BE',fr:'fr-BE',en:'en-GB',de:'de-DE'};
 let lang='nl';
 try{const q=new URLSearchParams(location.search).get('lang');let st=null;try{st=localStorage.getItem('lang')}catch(x){}
