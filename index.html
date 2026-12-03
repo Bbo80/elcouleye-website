@@ -747,7 +747,8 @@ const TR={"Hoofdmenu":["Menu principal","Main menu","Hauptmenü"],
 "Slaapkamer 7":["Chambre 7","Bedroom 7","Schlafzimmer 7"],
 "Slaapkamer 8":["Chambre 8","Bedroom 8","Schlafzimmer 8"],
 "Hoe groot zijn de bedden?":["Quelle est la taille des lits ?","How big are the beds?","Wie groß sind die Betten?"],
-"Alle tweepersoonsbedden op de verdieping zijn 180 cm breed (in slaapkamer 4 zijn dat twee matrassen van 90 cm). De twee slaapkamers beneden hebben een bed van 160 cm. In de kinderkamer staat een stapelbed met uitschuifbed: twee matrassen van 90 cm en één van 80 cm. Alle bedden zijn 200 cm lang.":["Tous les lits doubles à l’étage font 180 cm de large (dans la chambre 4, il s’agit de deux matelas de 90 cm). Les deux chambres du niveau inférieur ont un lit de 160 cm. La chambre d’enfants dispose de lits superposés avec lit gigogne : deux matelas de 90 cm et un de 80 cm. Tous les lits font 200 cm de long.","All double beds on the first floor are 180 cm wide (in bedroom 4 these are two 90 cm mattresses). The two bedrooms on the lower floor have a 160 cm bed. The children’s room has a bunk bed with a pull-out bed: two 90 cm mattresses and one 80 cm mattress. All beds are 200 cm long.","Alle Doppelbetten im Obergeschoss sind 180 cm breit (in Schlafzimmer 4 sind es zwei Matratzen à 90 cm). Die beiden Schlafzimmer im Untergeschoss haben ein 160-cm-Bett. Im Kinderzimmer steht ein Etagenbett mit Ausziehbett: zwei Matratzen à 90 cm und eine à 80 cm. Alle Betten sind 200 cm lang."]};
+"Alle tweepersoonsbedden op de verdieping zijn 180 cm breed (in slaapkamer 4 zijn dat twee matrassen van 90 cm). De twee slaapkamers beneden hebben een bed van 160 cm. In de kinderkamer staat een stapelbed met uitschuifbed: twee matrassen van 90 cm en één van 80 cm. Alle bedden zijn 200 cm lang.":["Tous les lits doubles à l’étage font 180 cm de large (dans la chambre 4, il s’agit de deux matelas de 90 cm). Les deux chambres du niveau inférieur ont un lit de 160 cm. La chambre d’enfants dispose de lits superposés avec lit gigogne : deux matelas de 90 cm et un de 80 cm. Tous les lits font 200 cm de long.","All double beds on the first floor are 180 cm wide (in bedroom 4 these are two 90 cm mattresses). The two bedrooms on the lower floor have a 160 cm bed. The children’s room has a bunk bed with a pull-out bed: two 90 cm mattresses and one 80 cm mattress. All beds are 200 cm long.","Alle Doppelbetten im Obergeschoss sind 180 cm breit (in Schlafzimmer 4 sind es zwei Matratzen à 90 cm). Die beiden Schlafzimmer im Untergeschoss haben ein 160-cm-Bett. Im Kinderzimmer steht ein Etagenbett mit Ausziehbett: zwei Matratzen à 90 cm und eine à 80 cm. Alle Betten sind 200 cm lang."],
+"Beschikbaarheid wordt geladen…":["Chargement des disponibilités…","Loading availability…","Verfügbarkeit wird geladen…"]};
 const LANGS=[['nl','Nederlands'],['fr','Français'],['en','English'],['de','Deutsch']],LI={fr:0,en:1,de:2},LOC={nl:'nl-BE',fr:'fr-BE',en:'en-GB',de:'de-DE'};
 let lang='nl';
 try{const q=new URLSearchParams(location.search).get('lang');let st=null;try{st=localStorage.getItem('lang')}catch(x){}
@@ -807,7 +808,7 @@ function renderPrices(){$('#ptable').innerHTML=Object.values(RATES).map(r=>`<tr>
 renderPrices();
 
 /* availability */
-let busy=[],mode='demo',offset=0,sel=null,opt=null;
+let busy=[],mode=CONFIG.API_KEY?'loading':'demo',offset=0,sel=null,opt=null;
 function demoBusy(){const b=[];let d=add(today,(5-today.getDay()+7)%7);
  for(let i=0;i<60;i++){const f=add(d,i*7);
   if(i%3===0||i%5===1)b.push([new Date(f.getFullYear(),f.getMonth(),f.getDate(),16),new Date(f.getFullYear(),f.getMonth(),f.getDate()+2,19)]);
@@ -828,7 +829,7 @@ async function loadBusy(){
 const nightBusy=d=>{const a=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12);return busy.some(([s,e])=>s<b&&e>a)};
 const optsFor=d=>Object.keys(OPTS).filter(k=>OPTS[k].dow.includes(d.getDay()));
 function optOk(d,k){if(d<=today||!OPTS[k].dow.includes(d.getDay()))return false;for(let i=0;i<OPTS[k].n;i++)if(nightBusy(add(d,i)))return false;return true}
-const arrOk=d=>optsFor(d).some(k=>optOk(d,k));
+const arrOk=d=>mode!=='loading'&&optsFor(d).some(k=>optOk(d,k));
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 function rate(arr,k){const ns=[];for(let i=0;i<OPTS[k].n;i++)ns.push(ymd(add(arr,i)));let r=null;
  for(const[p,f,t]of PERIODS)if(ns.some(x=>x>=f&&x<=t)){r=RATES[p];break}
@@ -853,7 +854,7 @@ function renderCal(){
  const a=new Date(base),b=new Date(base.getFullYear(),base.getMonth()+1,1);
  $('#crange').textContent=a.toLocaleDateString(LOC[lang],{month:'short'})+' – '+b.toLocaleDateString(LOC[lang],{month:'short',year:'numeric'});
  $('#cprev').disabled=offset<=0;$('#cnext').disabled=offset>=CONFIG.MONTHS_AHEAD-2;
- $('#calnote').innerHTML=(mode==='demo'?'<p class="note">'+t('Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.')+'</p>'
+ $('#calnote').innerHTML=(mode==='loading'?'<p class="note">'+t('Beschikbaarheid wordt geladen…')+'</p>':mode==='demo'?'<p class="note">'+t('Voorbeeldweergave: de bezette data hieronder zijn fictief. Zodra de Google-agenda gekoppeld is, ziet u hier de echte beschikbaarheid.')+'</p>'
   :mode==='error'?'<p class="note warn">'+t('De beschikbaarheid kon niet geladen worden. Stuur gerust een aanvraag, dan controleren we het voor u.')+'</p>':'')
   +`<p class="step">${t(!sel?'<b>Stap 1:</b> kies uw aankomstdag (omrand in het groen).':!opt?'<b>Stap 2:</b> kies uw vertrekdag (omrand in het oranje), of kies hiernaast.':'<b>Klaar:</b> vul hiernaast uw gegevens in.')}</p>`}
 
