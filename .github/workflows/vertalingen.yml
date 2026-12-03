@@ -1,0 +1,16 @@
+name: Vertalingen controleren
+on:
+  push:
+    paths: ['index.html', 'tools/check_vertalingen.py']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Heeft elke Nederlandse tekst een FR/EN/DE-vertaling?
+        run: python3 tools/check_vertalingen.py index.html
