@@ -78,3 +78,9 @@ Na een wijziging aan `Code.gs`: **Implementeren → Implementaties beheren → b
 
 ## Kopie voor de klant
 Bij elke boekingsaanvraag en elke vraag krijgt de klant automatisch een kopie van de mail die naar info@elcouleye.be gaat, met een korte inleiding in de taal die hij op de website gebruikte (NL/FR/EN/DE). Antwoorden op die kopie komt bij info@elcouleye.be terecht. Uitzetten: `SEND_COPY: false` in `Code.gs`.
+
+## Vertalingen controleren
+`tools/check_vertalingen.py` controleert of **elke** Nederlandse tekst op de site (pagina, veelgestelde vragen, fotobijschriften, kalender, formulieren, tarieven) een Franse, Engelse en Duitse vertaling heeft in `TR`.
+- Uitvoeren: `python3 tools/check_vertalingen.py` — toont welke zin(nen) nog geen vertaling hebben, of "OK".
+
+Nieuwe vraag bij Veelgestelde vragen? Voeg de vraag en het antwoord in het Nederlands toe in de HTML **en** als sleutel in `TR` met de drie vertalingen (of vraag het aan Claude).
